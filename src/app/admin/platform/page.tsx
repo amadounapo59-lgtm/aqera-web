@@ -95,7 +95,7 @@ export default function AdminPlatformPage() {
       ]}
     >
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">Budget AQERA</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Budget AQERA</h1>
         <button type="button" onClick={load} disabled={loading} className="aq-btn">
           {loading ? 'Chargement…' : 'Rafraîchir'}
         </button>
@@ -106,7 +106,7 @@ export default function AdminPlatformPage() {
 
       {/* AQERA Budget */}
       <section className="mt-6 aq-card p-5">
-        <h2 className="font-bold text-white">Budget plateforme</h2>
+        <h2 className="font-bold text-slate-900">Budget plateforme</h2>
         <p className="text-sm text-neutral-500 mt-1">
           Alimenté par la marge (0,10 $ par mission marque). Utilisable pour les campagnes AQERA (parrainage, follow, avis, story).
         </p>
@@ -116,19 +116,19 @@ export default function AdminPlatformPage() {
           <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="rounded-xl border p-4">
               <div className="text-sm text-neutral-500">Disponible</div>
-              <div className="text-2xl font-extrabold text-white">
+              <div className="text-2xl font-extrabold text-slate-900">
                 {(budget.platformAvailableCents / 100).toFixed(2)} $
               </div>
             </div>
             <div className="rounded-xl border p-4">
               <div className="text-sm text-neutral-500">Cumul marge (Earned)</div>
-              <div className="text-2xl font-extrabold text-white">
+              <div className="text-2xl font-extrabold text-slate-900">
                 {(budget.platformMarginCents / 100).toFixed(2)} $
               </div>
             </div>
             <div className="rounded-xl border p-4">
               <div className="text-sm text-neutral-500">Dépensé (Spent)</div>
-              <div className="text-2xl font-extrabold text-white">
+              <div className="text-2xl font-extrabold text-slate-900">
                 {(budget.platformSpentCents / 100).toFixed(2)} $
               </div>
             </div>
@@ -138,7 +138,7 @@ export default function AdminPlatformPage() {
 
       {/* Create campaign form */}
       <section className="mt-8 aq-card p-5">
-        <h2 className="font-bold text-white">Créer une campagne AQERA</h2>
+        <h2 className="font-bold text-slate-900">Créer une campagne AQERA</h2>
         <p className="text-sm text-neutral-500 mt-1">
           Les campagnes utilisent le budget disponible (reward = missionType, pas de marge).
         </p>
@@ -217,7 +217,7 @@ export default function AdminPlatformPage() {
 
       {/* List campaigns */}
       <section className="mt-8">
-        <h2 className="font-bold text-white">Campagnes AQERA</h2>
+        <h2 className="font-bold text-slate-900">Campagnes AQERA</h2>
         <div className="mt-3 grid gap-3">
           {campaigns.length === 0 && !loading ? (
             <div className="aq-card p-6 text-center text-neutral-500">Aucune campagne.</div>
@@ -225,7 +225,7 @@ export default function AdminPlatformPage() {
             campaigns.map((c) => (
               <div key={c.id} className="aq-card p-4 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div className="font-semibold text-white">{c.title}</div>
+                  <div className="font-semibold text-slate-900">{c.title}</div>
                   <div className="text-sm text-neutral-500 mt-1">{c.description}</div>
                   <div className="text-xs text-neutral-400 mt-2">
                     {c.platform} • {c.missionTypeCode} • Restant: {c.quantityRemaining} / {c.quantityTotal} • {c.status}

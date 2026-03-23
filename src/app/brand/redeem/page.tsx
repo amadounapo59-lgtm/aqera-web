@@ -9,6 +9,7 @@ const BRAND_NAV = [
   { href: '/brand', label: 'Tableau de bord' },
   { href: '/brand/missions', label: 'Missions' },
   { href: '/brand/campaigns', label: 'Campaigns' },
+  { href: '/brand/analytics', label: 'Analytics & ROI' },
   { href: '/brand/ai-campaign', label: 'AI Campaign Builder' },
   { href: '/brand/staff', label: 'Employés' },
   { href: '/brand/redeem', label: 'Valider une carte cadeau' },
@@ -49,8 +50,8 @@ export default function BrandRedeemPage() {
           </Link>
         </div>
         <div className="aq-card p-4">
-          <div className="font-semibold text-white">Valider une carte cadeau</div>
-          <div className="text-sm text-white/60">Saisis le code AQERA-XXXX et valide la carte.</div>
+          <div className="font-semibold text-slate-900">Valider une carte cadeau</div>
+          <div className="text-sm text-slate-500">Saisis le code AQERA-XXXX et valide la carte.</div>
 
           <div className="mt-3 flex gap-2">
             <input

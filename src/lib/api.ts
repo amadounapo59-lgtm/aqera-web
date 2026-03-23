@@ -127,9 +127,11 @@ export async function apiFetch<T>(
 
 export async function login(email: string, password: string): Promise<{ token: string; user: AuthUser }> {
   const base = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://192.168.1.187:3000';
+  // Align with backend + mobile app: trim + lowercase (avoids "Admin@..." vs seeded "admin@...").
+  const normalizedEmail = (email ?? '').trim().toLowerCase();
   const raw = await apiFetch<{ token?: string; user?: AuthUser; data?: { token?: string; user?: AuthUser } }>(`/auth/login`, {
     method: 'POST',
-    body: { email, password },
+    body: { email: normalizedEmail, password },
     auth: false,
   });
   const token = raw?.token ?? raw?.data?.token;
@@ -947,6 +949,22 @@ export async function brandAiCampaignBuilder(input: AiCampaignBuilderInput) {
   return apiFetch<AiCampaignBuilderResponse>('/brand/ai/campaign-builder', {
     method: 'POST',
     body: input,
+  });
+}
+
+// ----------------------- BILLING (auth) -----------------------
+
+export async function billingCreateCheckoutSession(body?: { successUrl?: string; cancelUrl?: string }) {
+  return apiFetch<{ url: string }>('/billing/checkout-session', {
+    method: 'POST',
+    body: body ?? {},
+  });
+}
+
+export async function billingCreatePortalSession() {
+  return apiFetch<{ url: string }>('/billing/portal', {
+    method: 'POST',
+    body: {},
   });
 }
 

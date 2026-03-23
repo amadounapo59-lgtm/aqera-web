@@ -11,6 +11,7 @@ import {
   type BrandMissionItem,
   type CreateCampaignItem,
 } from '@/lib/api';
+import { BrandTopNav } from '@/components/BrandTopNav';
 
 const BRAND_COST_CENTS: Record<string, number> = {
   LIKE: 30, FOLLOW: 60, COMMENT: 90, STORY: 160, POST: 310, UGC_VIDEO: 310,
@@ -143,19 +144,24 @@ export default function BrandMissionsPage() {
   };
 
   return (
-    <main className="aq-main min-h-screen p-6">
-      <div className="mx-auto max-w-5xl">
-        <div className="flex items-center justify-between">
+    <main className="aq-main min-h-screen">
+      <header className="aq-topbar">
+        <div className="mx-auto max-w-6xl px-6 py-3 flex items-center justify-end flex-wrap gap-2">
+          <button className="aq-btn" onClick={load} disabled={loading} type="button">
+            {loading ? 'Chargement…' : 'Rafraîchir'}
+          </button>
+          <BrandTopNav activePath="/brand/missions" />
+        </div>
+      </header>
+      <div className="mx-auto max-w-5xl p-6">
+        <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
-            <h1 className="text-2xl font-extrabold text-white">Missions (Marque)</h1>
-            <p className="text-sm text-white/60 mt-1">Crée des missions, mets-les en pause, et suis l&apos;activité.</p>
+            <h1 className="text-2xl font-extrabold text-slate-900">Missions (Marque)</h1>
+            <p className="text-sm text-slate-500 mt-1">Crée des missions, mets-les en pause, et suis l&apos;activité.</p>
           </div>
-          <div className="flex gap-3">
-            <button className="aq-btn" onClick={load} disabled={loading}>
-              {loading ? 'Chargement…' : 'Rafraîchir'}
-            </button>
-            <Link href="/brand" className="aq-btn">
-              Dashboard
+          <div className="flex gap-3 flex-wrap">
+            <Link href="/brand/analytics" className="aq-btn">
+              Analytics & ROI
             </Link>
             <Link href="/brand/campaigns" className="aq-btn">
               Campaigns
@@ -172,14 +178,14 @@ export default function BrandMissionsPage() {
 
         {budgetAvailableCents !== null && (
           <div className="mt-4 aq-card-soft p-3">
-            <span className="font-semibold text-white">Budget disponible : </span>
+            <span className="font-semibold text-slate-900">Budget disponible : </span>
             <span className="font-mono">{(budgetAvailableCents / 100).toFixed(2)} $</span>
           </div>
         )}
 
         <section className="mt-6 aq-card p-4">
-          <h2 className="font-extrabold text-white">Créer une campagne</h2>
-          <p className="text-sm text-white/60 mt-1">
+          <h2 className="font-extrabold text-slate-900">Créer une campagne</h2>
+          <p className="text-sm text-slate-500 mt-1">
             Une campagne peut contenir 1 ou plusieurs types de missions (Like, Follow, Comment, Story, Post).
           </p>
           <form onSubmit={onCreateCampaign} className="mt-4 space-y-4">
@@ -192,7 +198,7 @@ export default function BrandMissionsPage() {
                 required
               />
               <div>
-                <label className="text-sm font-semibold text-white/80">Durée (jours)</label>
+                <label className="text-sm font-semibold text-slate-700">Durée (jours)</label>
                 <input
                   type="number"
                   min={1}
@@ -203,7 +209,7 @@ export default function BrandMissionsPage() {
               </div>
             </div>
             <div>
-              <label className="text-sm font-semibold text-white/80">Plateformes</label>
+              <label className="text-sm font-semibold text-slate-700">Plateformes</label>
               <div className="mt-2 flex flex-wrap gap-3">
                 {['instagram', 'facebook', 'tiktok'].map((p) => (
                   <label key={p} className="flex items-center gap-2">
@@ -222,7 +228,7 @@ export default function BrandMissionsPage() {
             </div>
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <label className="text-sm font-semibold text-white/80">Type | Quantité | Lien | Supprimer</label>
+                <label className="text-sm font-semibold text-slate-700">Type | Quantité | Lien | Supprimer</label>
                 <div className="flex flex-wrap gap-2">
                   <button type="button" className="text-sm rounded aq-btn text-sm py-1.5 px-2" onClick={() => setCampaignItems([...PACK_VISIBILITE])}>
                     Pack Visibilité (FOLLOW + LIKE)
@@ -277,15 +283,15 @@ export default function BrandMissionsPage() {
             <div className="aq-card p-4">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <span className="text-sm font-semibold text-white/80">Total coût missions : </span>
+                  <span className="text-sm font-semibold text-slate-700">Total coût missions : </span>
                   <span className="font-mono">{(campaignTotalCostCents / 100).toFixed(2)} $</span>
                 </div>
                 <div>
-                  <span className="text-sm font-semibold text-white/80">Frais système (0,10 $/type) : </span>
+                  <span className="text-sm font-semibold text-slate-700">Frais système (0,10 $/type) : </span>
                   <span className="font-mono">{(campaignInternalFeeCents / 100).toFixed(2)} $</span>
                 </div>
                 <div>
-                  <span className="text-sm font-semibold text-white/80">Total à débiter : </span>
+                  <span className="text-sm font-semibold text-slate-700">Total à débiter : </span>
                   <span className="font-mono font-bold">{((campaignTotalCostCents + campaignInternalFeeCents) / 100).toFixed(2)} $</span>
                 </div>
                 <button
@@ -360,7 +366,7 @@ function Field(props: {
 }) {
   return (
     <div>
-      <label className="text-sm font-semibold text-white/80">
+      <label className="text-sm font-semibold text-slate-700">
         {props.label} {props.required ? <span className="text-red-600">*</span> : null}
       </label>
       <input

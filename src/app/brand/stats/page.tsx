@@ -8,6 +8,7 @@ const BRAND_NAV = [
   { href: '/brand', label: 'Tableau de bord' },
   { href: '/brand/missions', label: 'Missions' },
   { href: '/brand/campaigns', label: 'Campaigns' },
+  { href: '/brand/analytics', label: 'Analytics & ROI' },
   { href: '/brand/ai-campaign', label: 'AI Campaign Builder' },
   { href: '/brand/staff', label: 'Employés' },
   { href: '/brand/redeem', label: 'Valider une carte cadeau' },

@@ -97,12 +97,12 @@ export default function AdminAiRiskPage() {
         <div className="mb-6">
           <Link
             href="/admin"
-            className="inline-flex items-center gap-2 text-sm font-medium text-white/60 hover:text-white"
+            className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-900"
           >
             ← Retour dashboard
           </Link>
         </div>
-        <h1 className="text-2xl font-bold text-white">AI Risk Monitor</h1>
+        <h1 className="text-2xl font-bold text-slate-900">AI Risk Monitor</h1>
         <p className="mt-1 text-sm text-neutral-600">
           Résumé et explications IA sur les utilisateurs à risque. Suggestions uniquement (pas d&apos;action automatique).
         </p>
@@ -126,7 +126,7 @@ export default function AdminAiRiskPage() {
 
         {aiSummary && (
           <div className="mt-6 aq-card p-6">
-            <h2 className="text-lg font-bold text-white">Résumé IA</h2>
+            <h2 className="text-lg font-bold text-slate-900">Résumé IA</h2>
             <p className="mt-2 text-sm text-neutral-700">{aiSummary.summary}</p>
             {aiSummary.suggestedActions?.length > 0 && (
               <ul className="mt-3 list-inside list-disc text-sm text-neutral-600">
@@ -144,7 +144,7 @@ export default function AdminAiRiskPage() {
         )}
 
         <div className="mt-8">
-          <h2 className="text-lg font-bold text-white">Utilisateurs à risque</h2>
+          <h2 className="text-lg font-bold text-slate-900">Utilisateurs à risque</h2>
           <input
             type="text"
             placeholder="Rechercher par ID ou email"
@@ -155,9 +155,9 @@ export default function AdminAiRiskPage() {
           {loading ? (
             <p className="mt-4 text-sm text-neutral-500">Chargement…</p>
           ) : (
-            <div className="mt-4 overflow-x-auto rounded-lg border border-white/10">
+            <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200">
               <table className="min-w-full text-left text-sm">
-                <thead className="bg-white/5">
+                <thead className="bg-slate-50">
                   <tr>
                     <th className="p-3 font-medium">ID</th>
                     <th className="p-3 font-medium">Email</th>
@@ -194,7 +194,7 @@ export default function AdminAiRiskPage() {
 
           {selectedUserId != null && (
             <div className="mt-6 aq-card p-6">
-              <h3 className="font-bold text-white">
+              <h3 className="font-bold text-slate-900">
                 Explication IA — User #{selectedUserId}
               </h3>
               {userAiLoading ? (

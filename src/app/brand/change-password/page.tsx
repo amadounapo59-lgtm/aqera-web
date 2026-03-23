@@ -60,14 +60,14 @@ export default function BrandChangePasswordPage() {
     <div className="min-h-screen flex items-center justify-center p-6 relative z-10">
       <div className="w-full max-w-md aq-card p-8">
         <div className="flex items-center gap-3 mb-6">
-          <img src="/aqera-logo.png" alt="AQERA" className="h-9 w-9 rounded-xl border border-white/10 object-contain bg-white/5 shrink-0" />
+          <img src="/aqera-logo.png" alt="AQERA" className="h-9 w-9 rounded-xl border border-slate-200 object-contain bg-slate-50 shrink-0" />
           <div>
-            <h1 className="text-lg font-bold text-white">Espace Marque</h1>
-            <p className="text-sm text-white/60">Changer votre mot de passe</p>
+            <h1 className="text-lg font-bold text-slate-900">Espace Marque</h1>
+            <p className="text-sm text-slate-500">Changer votre mot de passe</p>
           </div>
         </div>
 
-        <p className="text-sm text-white/70 mb-6">
+        <p className="text-sm text-slate-600 mb-6">
           Pour des raisons de sécurité, veuillez définir un nouveau mot de passe. Utilisez le mot de passe temporaire reçu par email pour la première connexion.
         </p>
 
@@ -83,7 +83,7 @@ export default function BrandChangePasswordPage() {
 
             <form onSubmit={onSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-semibold text-white/80">Mot de passe actuel (temporaire)</label>
+                <label className="block text-sm font-semibold text-slate-700">Mot de passe actuel (temporaire)</label>
                 <input
                   type="password"
                   className="mt-1.5 w-full aq-input mt-1.5 w-full py-3"
@@ -95,7 +95,7 @@ export default function BrandChangePasswordPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-white/80">Nouveau mot de passe</label>
+                <label className="block text-sm font-semibold text-slate-700">Nouveau mot de passe</label>
                 <input
                   type="password"
                   className="mt-1.5 w-full aq-input mt-1.5 w-full py-3"
@@ -108,7 +108,7 @@ export default function BrandChangePasswordPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-white/80">Confirmer le nouveau mot de passe</label>
+                <label className="block text-sm font-semibold text-slate-700">Confirmer le nouveau mot de passe</label>
                 <input
                   type="password"
                   className="mt-1.5 w-full aq-input mt-1.5 w-full py-3"

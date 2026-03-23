@@ -2,29 +2,11 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { brandListCampaigns, trackScreenView } from '@/lib/api';
-import { clearAuth } from '@/lib/auth';
+import { BrandTopNav } from '@/components/BrandTopNav';
 import type { BrandCampaignListItem } from '@/lib/api';
 
-function BrandNav({ campaignsActive = false }: { campaignsActive?: boolean }) {
-  const router = useRouter();
-  return (
-    <nav className="flex items-center gap-1 flex-wrap">
-      <Link href="/brand" className="aq-nav-link">Tableau de bord</Link>
-      <Link href="/brand/missions" className="aq-nav-link">Missions</Link>
-      <Link href="/brand/campaigns" className={`aq-nav-link ${campaignsActive ? 'active' : ''}`}>Campaigns</Link>
-      <Link href="/brand/ai-campaign" className="aq-nav-link">AI Campaign Builder</Link>
-      <Link href="/brand/staff" className="aq-nav-link">Employés</Link>
-      <Link href="/brand/redeem" className="aq-nav-link">Valider une carte</Link>
-      <Link href="/brand/settings" className="aq-nav-link">Paramètres</Link>
-      <button type="button" onClick={() => { clearAuth(); router.replace('/'); }} className="aq-btn text-red-300 hover:text-red-200">Déconnexion</button>
-    </nav>
-  );
-}
-
 export default function BrandCampaignsListPage() {
-  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [campaigns, setCampaigns] = useState<BrandCampaignListItem[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -55,19 +37,19 @@ export default function BrandCampaignsListPage() {
       <header className="aq-topbar">
         <div className="mx-auto max-w-6xl px-6 py-3 flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-3">
-            <img src="/aqera-logo.png" alt="AQERA" className="h-9 w-9 rounded-xl border border-white/10 object-contain bg-white/5 shrink-0" />
+            <img src="/aqera-logo.png" alt="AQERA" className="h-9 w-9 rounded-xl border border-slate-200 object-contain bg-slate-50 shrink-0" />
             <div>
-              <div className="text-xs font-semibold text-white/60">AQERA</div>
-              <div className="text-lg font-bold text-white">Campaigns</div>
+              <div className="text-xs font-semibold text-slate-500">AQERA</div>
+              <div className="text-lg font-bold text-slate-900">Campaigns</div>
             </div>
           </div>
-          <BrandNav campaignsActive />
+          <BrandTopNav activePath="/brand/campaigns" />
         </div>
       </header>
 
       <div className="mx-auto max-w-6xl p-6">
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-2xl font-bold text-white">Vos campagnes</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Vos campagnes</h1>
           <button type="button" onClick={load} disabled={loading} className="aq-btn">
             {loading ? 'Chargement…' : 'Rafraîchir'}
           </button>
@@ -78,7 +60,7 @@ export default function BrandCampaignsListPage() {
         ) : null}
 
         {!loading && campaigns.length === 0 ? (
-          <div className="aq-card p-8 text-center text-white/70">
+          <div className="aq-card p-8 text-center text-slate-600">
             Aucune campagne. Créez-en une depuis la page{' '}
             <Link href="/brand/missions" className="font-semibold text-[rgb(var(--aq-accent))] underline">Missions</Link>.
           </div>
@@ -88,14 +70,14 @@ export default function BrandCampaignsListPage() {
               <div key={c.id} className="aq-card p-5 hover:border-[rgba(120,160,255,0.3)] transition">
                 <div className="flex items-center justify-between flex-wrap gap-3">
                   <div>
-                    <Link href={`/brand/campaigns/${c.id}`} className="text-lg font-bold text-white hover:underline">
+                    <Link href={`/brand/campaigns/${c.id}`} className="text-lg font-bold text-slate-900 hover:underline">
                       {c.name}
                     </Link>
-                    <p className="text-sm text-white/60 mt-0.5">
+                    <p className="text-sm text-slate-500 mt-0.5">
                       {c.missionsCount} mission{c.missionsCount !== 1 ? 's' : ''} · Budget {(c.totalBudgetCents / 100).toFixed(2)} $
                     </p>
                     <div className="flex gap-3 mt-2">
-                      <Link href={`/brand/campaigns/${c.id}`} className="text-xs font-medium text-white/70 hover:underline">Analytics</Link>
+                      <Link href={`/brand/campaigns/${c.id}`} className="text-xs font-medium text-slate-600 hover:underline">Analytics</Link>
                       <Link href={`/brand/campaigns/${c.id}/roi`} className="text-xs font-medium text-[rgb(var(--aq-accent))] hover:underline">ROI</Link>
                     </div>
                   </div>

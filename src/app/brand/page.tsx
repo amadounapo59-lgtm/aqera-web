@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import {
   brandMe,
   brandStats,
@@ -11,7 +10,7 @@ import {
   trackScreenView,
   type TopupPreviewDenomination,
 } from '@/lib/api';
-import { clearAuth } from '@/lib/auth';
+import { BrandTopNav } from '@/components/BrandTopNav';
 
 const ALLOWED_VALUES_CENTS = [1000, 2000, 5000]; // 10$, 20$, 50$ (ordre affichage)
 
@@ -30,7 +29,6 @@ function computeProposal(amountCents: number): TopupPreviewDenomination[] {
 }
 
 export default function BrandHomePage() {
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [me, setMe] = useState<any>(null);
   const [stats, setStats] = useState<any>(null);
@@ -131,6 +129,23 @@ export default function BrandHomePage() {
   };
 
   const brandName = me?.brand?.name || 'Ma marque';
+  const subscriptionStatus = String(me?.brand?.subscriptionStatus || '').toUpperCase();
+  const trialEndsAt = me?.brand?.trialEndsAt ? new Date(me.brand.trialEndsAt as string) : null;
+  const trialExpired = subscriptionStatus === 'TRIALING' && trialEndsAt ? trialEndsAt.getTime() < Date.now() : false;
+  const isSubscriptionActive = subscriptionStatus === 'ACTIVE' || (subscriptionStatus === 'TRIALING' && !trialExpired);
+  const subscriptionLabel =
+    subscriptionStatus === 'ACTIVE'
+      ? 'Abonnement actif'
+      : subscriptionStatus === 'TRIALING'
+        ? trialExpired
+          ? 'Essai expiré'
+          : 'Essai en cours'
+        : 'Abonnement requis';
+  const subscriptionBadgeClass = isSubscriptionActive
+    ? 'aq-badge-success'
+    : trialExpired
+      ? 'aq-badge-danger'
+      : 'aq-badge-warning';
   const budgetCents = me?.budget?.remainingCents ?? me?.budget?.availableCents ?? 0;
   const budget = (budgetCents / 100).toFixed(2);
 
@@ -139,23 +154,17 @@ export default function BrandHomePage() {
       <header className="aq-topbar">
         <div className="mx-auto max-w-6xl px-6 py-3 flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-3">
-            <img src="/aqera-logo.png" alt="AQERA" className="h-9 w-9 rounded-xl border border-white/10 object-contain bg-white/5 shrink-0" />
+            <img src="/aqera-logo.png" alt="AQERA" className="h-9 w-9 rounded-xl border border-slate-200 object-contain bg-slate-50 shrink-0" />
             <div>
-              <div className="text-xs font-semibold text-white/60">AQERA</div>
-              <div className="text-lg font-bold text-white">Espace Marque · {brandName}</div>
+              <div className="text-xs font-semibold text-slate-500">AQERA</div>
+              <div className="text-lg font-bold text-slate-900">Espace Marque · {brandName}</div>
             </div>
           </div>
-          <nav className="flex items-center gap-1 flex-wrap">
-            <Link href="/brand" className="aq-nav-link active">Tableau de bord</Link>
-            <Link href="/brand/missions" className="aq-nav-link">Missions</Link>
-            <Link href="/brand/campaigns" className="aq-nav-link">Campaigns</Link>
-            <Link href="/brand/ai-campaign" className="aq-nav-link">AI Campaign Builder</Link>
-            <Link href="/brand/staff" className="aq-nav-link">Employés</Link>
-            <Link href="/brand/redeem" className="aq-nav-link">Valider une carte cadeau</Link>
-            <Link href="/brand/settings" className="aq-nav-link">Paramètres (logo)</Link>
-            <button onClick={load} className="aq-btn text-white/80" disabled={loading} type="button">{loading ? 'Chargement…' : 'Rafraîchir'}</button>
-            <button type="button" onClick={() => { clearAuth(); router.replace('/'); }} className="aq-btn text-red-300 hover:text-red-200">Déconnexion</button>
-          </nav>
+          <div className="flex items-center gap-2 flex-wrap justify-end">
+            <button onClick={load} className="aq-btn text-slate-700" disabled={loading} type="button">{loading ? 'Chargement…' : 'Rafraîchir'}</button>
+            <Link href="/billing" className="aq-btn-primary">Gérer l'abonnement</Link>
+            <BrandTopNav activePath="/brand" />
+          </div>
         </div>
       </header>
 
@@ -173,13 +182,27 @@ export default function BrandHomePage() {
           </div>
         ) : null}
 
+        <div className="mb-4 flex items-center gap-2 flex-wrap">
+          <span className={subscriptionBadgeClass}>{subscriptionLabel}</span>
+          {trialEndsAt && subscriptionStatus === 'TRIALING' && !trialExpired ? (
+            <span className="text-xs text-slate-500">
+              Fin d'essai: {trialEndsAt.toLocaleDateString('fr-CA')}
+            </span>
+          ) : null}
+          {!isSubscriptionActive ? (
+            <Link href="/billing" className="text-sm font-semibold text-[rgb(var(--aq-accent))] hover:underline">
+              Gérer l'abonnement
+            </Link>
+          ) : null}
+        </div>
+
         <section className="mb-8 aq-card p-6">
-          <h2 className="text-lg font-bold text-white">Recharger le budget</h2>
-          <p className="text-sm text-white/60 mt-1">Ajoutez du budget pour financer vos missions (récompenses utilisateurs).</p>
+          <h2 className="text-lg font-bold text-slate-900">Recharger le budget</h2>
+          <p className="text-sm text-slate-500 mt-1">Ajoutez du budget pour financer vos missions (récompenses utilisateurs).</p>
           {depositOk ? <div className="mt-4 aq-alert-success">{depositOk}</div> : null}
           <form onSubmit={openTopupModal} className="mt-4 flex flex-wrap items-end gap-4">
             <div>
-              <label className="block text-sm font-semibold text-white/80">Montant (CAD $)</label>
+              <label className="block text-sm font-semibold text-slate-700">Montant (CAD $)</label>
               <input type="text" inputMode="decimal" placeholder="Ex: 50" value={depositAmount} onChange={(e) => setDepositAmount(e.target.value)} className="aq-input mt-1.5 w-32" />
             </div>
             <button type="submit" disabled={topupLoading || !depositAmount.trim()} className="aq-btn-primary">{topupLoading ? 'Préparation…' : 'Recharger'}</button>
@@ -249,25 +272,25 @@ function TopupModal(props: {
         className="aq-card max-w-md w-full p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <h3 className="text-lg font-bold text-white">Préparer la recharge</h3>
-        <p className="mt-1 text-sm text-white/60">Montant total : {(amountCents / 100).toFixed(2)} $</p>
-        <p className="mt-3 text-sm font-semibold text-white/80">Proposition de répartition</p>
+        <h3 className="text-lg font-bold text-slate-900">Préparer la recharge</h3>
+        <p className="mt-1 text-sm text-slate-500">Montant total : {(amountCents / 100).toFixed(2)} $</p>
+        <p className="mt-3 text-sm font-semibold text-slate-700">Proposition de répartition</p>
         <ul className="mt-2 space-y-2">
           {rows.map((r) => (
-            <li key={r.valueCents} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 px-4 py-2.5 bg-white/5">
-              <span className="font-medium text-white">Carte {valueLabels[r.valueCents] ?? r.valueCents / 100} $</span>
+            <li key={r.valueCents} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 px-4 py-2.5 bg-slate-50">
+              <span className="font-medium text-slate-900">Carte {valueLabels[r.valueCents] ?? r.valueCents / 100} $</span>
               <div className="flex items-center gap-2">
                 <button type="button" onClick={() => updateQty(r.valueCents, -1)} className="aq-btn w-8 h-8 p-0 rounded-lg font-bold" aria-label="Diminuer">−</button>
-                <span className="w-8 text-center font-mono text-sm text-white">{r.quantity}</span>
+                <span className="w-8 text-center font-mono text-sm text-slate-900">{r.quantity}</span>
                 <button type="button" onClick={() => updateQty(r.valueCents, 1)} className="aq-btn w-8 h-8 p-0 rounded-lg font-bold" aria-label="Augmenter">+</button>
               </div>
-              <span className="text-sm text-white/50 w-full md:w-auto">{(r.quantity * r.valueCents / 100).toFixed(2)} $</span>
+              <span className="text-sm text-slate-400 w-full md:w-auto">{(r.quantity * r.valueCents / 100).toFixed(2)} $</span>
             </li>
           ))}
         </ul>
-        <div className="mt-4 rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white/80">
+        <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">
           <p>Total cartes : {(totalCentsFromDenoms / 100).toFixed(2)} $</p>
-          <p className={diffCents !== 0 ? 'text-red-400 font-semibold' : 'text-white/60'}>
+          <p className={diffCents !== 0 ? 'text-red-400 font-semibold' : 'text-slate-500'}>
             Différence : {(diffCents / 100).toFixed(2)} $
             {diffCents !== 0 ? ' — Ajustez les quantités pour confirmer.' : ''}
           </p>
@@ -287,9 +310,9 @@ function TopupModal(props: {
 function Card(props: { title: string; value: string; hint?: string }) {
   return (
     <div className="aq-stat-card">
-      <div className="text-sm font-medium text-white/60">{props.title}</div>
-      <div className="mt-2 text-2xl font-bold text-white">{props.value}</div>
-      {props.hint ? <div className="mt-1 text-xs text-white/45">{props.hint}</div> : null}
+      <div className="text-sm font-medium text-slate-500">{props.title}</div>
+      <div className="mt-2 text-2xl font-bold text-slate-900">{props.value}</div>
+      {props.hint ? <div className="mt-1 text-xs text-slate-400">{props.hint}</div> : null}
     </div>
   );
 }

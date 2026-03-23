@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { brandMe, brandUpdateMe, brandUploadLogo, brandUploadCover, imageUrl, BrandProfileUpdatePayload, BRAND_CATEGORIES } from '@/lib/api';
+import { BrandTopNav } from '@/components/BrandTopNav';
 
 export default function BrandSettingsPage() {
   const [loading, setLoading] = useState(true);
@@ -111,12 +112,17 @@ export default function BrandSettingsPage() {
   };
 
   return (
-    <main className="aq-main min-h-screen p-6">
-      <div className="mx-auto max-w-3xl">
+    <main className="aq-main min-h-screen">
+      <header className="aq-topbar">
+        <div className="mx-auto max-w-6xl px-6 py-3 flex justify-end">
+          <BrandTopNav activePath="/brand/settings" />
+        </div>
+      </header>
+      <div className="mx-auto max-w-3xl p-6">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
-            <h1 className="text-2xl font-extrabold text-white">Paramètres Marque</h1>
-            <p className="text-sm text-white/60 mt-1">
+            <h1 className="text-2xl font-extrabold text-slate-900">Paramètres Marque</h1>
+            <p className="text-sm text-slate-500 mt-1">
               Le <strong>logo</strong> que vous ajoutez ici sert d&apos;icône pour toutes vos missions et cartes cadeaux côté application mobile. Site web, Instagram et description apparaissent aussi aux utilisateurs.
             </p>
           </div>
@@ -124,7 +130,7 @@ export default function BrandSettingsPage() {
         </div>
 
         {loading ? (
-          <div className="mt-8 text-sm text-white/60">Chargement…</div>
+          <div className="mt-8 text-sm text-slate-500">Chargement…</div>
         ) : null}
 
         {err ? (
@@ -139,17 +145,17 @@ export default function BrandSettingsPage() {
             <div className="aq-card-soft p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-sm text-white/60">Marque</div>
-                  <div className="text-lg font-extrabold text-white">{brand.name}</div>
+                  <div className="text-sm text-slate-500">Marque</div>
+                  <div className="text-lg font-extrabold text-slate-900">{brand.name}</div>
                 </div>
-                <div className="text-xs text-white/50">
+                <div className="text-xs text-slate-400">
                   Slug: <span className="font-mono">{brand.slug}</span>
                 </div>
               </div>
             </div>
 
             <div className="aq-card-soft p-4">
-              <label className="block text-sm font-medium text-white/80 mb-2">Catégorie de la marque (obligatoire)</label>
+              <label className="block text-sm font-medium text-slate-700 mb-2">Catégorie de la marque (obligatoire)</label>
               <select
                 value={form.category ?? 'RESTAURANT'}
                 onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))}
@@ -159,7 +165,7 @@ export default function BrandSettingsPage() {
                   <option key={c.value} value={c.value}>{c.label}</option>
                 ))}
               </select>
-              <p className="text-xs text-white/50 mt-1">Cette catégorie permet aux utilisateurs de découvrir votre marque dans l’app.</p>
+              <p className="text-xs text-slate-400 mt-1">Cette catégorie permet aux utilisateurs de découvrir votre marque dans l’app.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -168,8 +174,8 @@ export default function BrandSettingsPage() {
             </div>
 
             <div className="rounded-2xl border p-4 space-y-3">
-              <div className="text-sm font-semibold text-white">Logo de la marque</div>
-              <p className="text-xs text-white/50">
+              <div className="text-sm font-semibold text-slate-900">Logo de la marque</div>
+              <p className="text-xs text-slate-400">
                 Ce logo sert d’icône pour vos missions et cartes cadeaux côté application mobile. JPG, PNG, WebP ou GIF (max 2 Mo).
               </p>
               <div className="flex flex-wrap items-center gap-4">
@@ -177,10 +183,10 @@ export default function BrandSettingsPage() {
                   <img
                     src={imageUrl(form.logoUrl || brand?.logoUrl)}
                     alt="Logo"
-                    className="h-20 w-20 rounded-xl border border-white/10 object-contain bg-white/5"
+                    className="h-20 w-20 rounded-xl border border-slate-200 object-contain bg-slate-50"
                   />
                 ) : (
-                  <div className="h-20 w-20 rounded-xl border border-dashed border-white/20 bg-white/5 flex items-center justify-center text-white/40 text-xs">
+                  <div className="h-20 w-20 rounded-xl border border-dashed border-slate-200 bg-slate-50 flex items-center justify-center text-slate-400 text-xs">
                     Aucun logo
                   </div>
                 )}
@@ -202,8 +208,8 @@ export default function BrandSettingsPage() {
                   </button>
                 </div>
               </div>
-              <div className="text-xs text-white/50">
-                Ou <button type="button" onClick={() => setShowLogoUrl(!showLogoUrl)} className="underline text-white/70">{showLogoUrl ? 'masquer le champ URL' : 'coller un lien (URL)'}</button>.
+              <div className="text-xs text-slate-400">
+                Ou <button type="button" onClick={() => setShowLogoUrl(!showLogoUrl)} className="underline text-slate-600">{showLogoUrl ? 'masquer le champ URL' : 'coller un lien (URL)'}</button>.
               </div>
               {showLogoUrl && (
                 <Field label="Logo (URL)" value={form.logoUrl || ''} onChange={set('logoUrl')} placeholder="https://.../logo.png" />
@@ -211,8 +217,8 @@ export default function BrandSettingsPage() {
             </div>
 
             <div className="rounded-2xl border p-4 space-y-3">
-              <div className="text-sm font-semibold text-white">Image de couverture (bannière)</div>
-              <p className="text-xs text-white/50">
+              <div className="text-sm font-semibold text-slate-900">Image de couverture (bannière)</div>
+              <p className="text-xs text-slate-400">
                 Bannière affichée dans la boutique de l’app mobile. JPG, PNG, WebP ou GIF (max 2 Mo).
               </p>
               <div className="flex flex-wrap items-center gap-4">
@@ -220,10 +226,10 @@ export default function BrandSettingsPage() {
                   <img
                     src={imageUrl(form.coverUrl || brand?.coverUrl)}
                     alt="Cover"
-                    className="h-24 w-full max-w-[280px] rounded-xl border border-white/10 object-cover bg-white/5"
+                    className="h-24 w-full max-w-[280px] rounded-xl border border-slate-200 object-cover bg-slate-50"
                   />
                 ) : (
-                  <div className="h-24 w-full max-w-[280px] rounded-xl border border-dashed border-white/20 bg-white/5 flex items-center justify-center text-white/40 text-xs">
+                  <div className="h-24 w-full max-w-[280px] rounded-xl border border-dashed border-slate-200 bg-slate-50 flex items-center justify-center text-slate-400 text-xs">
                     Aucune image
                   </div>
                 )}
@@ -245,8 +251,8 @@ export default function BrandSettingsPage() {
                   </button>
                 </div>
               </div>
-              <div className="text-xs text-white/50">
-                Ou <button type="button" onClick={() => setShowCoverUrl(!showCoverUrl)} className="underline text-white/70">{showCoverUrl ? 'masquer le champ URL' : 'coller un lien (URL)'}</button>.
+              <div className="text-xs text-slate-400">
+                Ou <button type="button" onClick={() => setShowCoverUrl(!showCoverUrl)} className="underline text-slate-600">{showCoverUrl ? 'masquer le champ URL' : 'coller un lien (URL)'}</button>.
               </div>
               {showCoverUrl && (
                 <Field label="Cover (URL)" value={form.coverUrl || ''} onChange={set('coverUrl')} placeholder="https://.../cover.jpg" />
@@ -263,7 +269,7 @@ export default function BrandSettingsPage() {
               {saving ? 'Enregistrement…' : 'Enregistrer'}
             </button>
 
-            <div className="text-xs text-white/50">
+            <div className="text-xs text-slate-400">
               Tu peux uploader le logo et la bannière ci-dessus ou coller des URLs si tes images sont déjà en ligne.
             </div>
           </form>
@@ -281,7 +287,7 @@ function Field(props: {
 }) {
   return (
     <div>
-      <label className="text-sm font-semibold text-white/80">{props.label}</label>
+      <label className="text-sm font-semibold text-slate-700">{props.label}</label>
       <input
         className="aq-input mt-1"
         value={props.value}
@@ -300,7 +306,7 @@ function TextArea(props: {
 }) {
   return (
     <div>
-      <label className="text-sm font-semibold text-white/80">{props.label}</label>
+      <label className="text-sm font-semibold text-slate-700">{props.label}</label>
       <textarea
         className="aq-input mt-1 min-h-[110px]"
         value={props.value}

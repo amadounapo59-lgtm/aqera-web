@@ -47,7 +47,7 @@ export default function AdminStatsPage() {
       allowRoles={['ADMIN']}
     >
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">KPIs MVP</h1>
+        <h1 className="text-2xl font-bold text-slate-900">KPIs MVP</h1>
         <button type="button" onClick={load} disabled={loading} className="aq-btn">
           {loading ? 'Chargement…' : 'Rafraîchir'}
         </button>
@@ -61,7 +61,7 @@ export default function AdminStatsPage() {
         <div className="mt-6 space-y-8">
           {/* Users */}
           <section className="aq-card p-5">
-            <h2 className="text-lg font-bold text-white">Utilisateurs</h2>
+            <h2 className="text-lg font-bold text-slate-900">Utilisateurs</h2>
             <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
               <KpiCard title="Users totaux" value={data.users.total} />
               <KpiCard title="Actifs (7j)" value={data.users.active7d} hint="lastActiveAt" />
@@ -71,7 +71,7 @@ export default function AdminStatsPage() {
 
           {/* Tentatives */}
           <section className="aq-card p-5">
-            <h2 className="text-lg font-bold text-white">Tentatives de missions</h2>
+            <h2 className="text-lg font-bold text-slate-900">Tentatives de missions</h2>
             <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
               <KpiCard title="PENDING" value={data.attempts.PENDING} />
               <KpiCard title="APPROVED" value={data.attempts.APPROVED} />
@@ -81,7 +81,7 @@ export default function AdminStatsPage() {
 
           {/* Cashback */}
           <section className="aq-card p-5">
-            <h2 className="text-lg font-bold text-white">Cashback</h2>
+            <h2 className="text-lg font-bold text-slate-900">Cashback</h2>
             <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
               <KpiCard
                 title="Distribué (CREDIT)"
@@ -96,7 +96,7 @@ export default function AdminStatsPage() {
 
           {/* Achats cartes cadeaux */}
           <section className="aq-card p-5">
-            <h2 className="text-lg font-bold text-white">Achats cartes cadeaux</h2>
+            <h2 className="text-lg font-bold text-slate-900">Achats cartes cadeaux</h2>
             <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
               <KpiCard title="ACTIVE" value={data.giftCardPurchases.ACTIVE} />
               <KpiCard title="USED" value={data.giftCardPurchases.USED} />
@@ -105,7 +105,7 @@ export default function AdminStatsPage() {
 
           {/* Top marques */}
           <section className="aq-card p-5">
-            <h2 className="text-lg font-bold text-white">Top marques</h2>
+            <h2 className="text-lg font-bold text-slate-900">Top marques</h2>
             <p className="text-sm text-neutral-500 mt-1">Par nombre de missions créées</p>
             {data.topBrands.length === 0 ? (
               <p className="mt-4 text-neutral-500">Aucune donnée</p>
@@ -113,7 +113,7 @@ export default function AdminStatsPage() {
               <ul className="mt-4 space-y-2">
                 {data.topBrands.map((b) => (
                   <li key={b.brandId} className="flex justify-between items-center py-2 border-b border-neutral-100 last:border-0">
-                    <span className="font-medium text-white">{b.brandName}</span>
+                    <span className="font-medium text-slate-900">{b.brandName}</span>
                     <span className="text-neutral-600">{b.missionsCount} missions</span>
                   </li>
                 ))}
@@ -123,7 +123,7 @@ export default function AdminStatsPage() {
 
           {/* Top missions */}
           <section className="aq-card p-5">
-            <h2 className="text-lg font-bold text-white">Top missions</h2>
+            <h2 className="text-lg font-bold text-slate-900">Top missions</h2>
             <p className="text-sm text-neutral-500 mt-1">Par nombre de tentatives</p>
             {data.topMissions.length === 0 ? (
               <p className="mt-4 text-neutral-500">Aucune donnée</p>
@@ -132,7 +132,7 @@ export default function AdminStatsPage() {
                 {data.topMissions.map((m) => (
                   <li key={m.missionId} className="flex justify-between items-start gap-4 py-2 border-b border-neutral-100 last:border-0">
                     <div>
-                      <div className="font-medium text-white">{m.title}</div>
+                      <div className="font-medium text-slate-900">{m.title}</div>
                       <div className="text-xs text-neutral-500">{m.brandName}</div>
                     </div>
                     <span className="text-neutral-600 whitespace-nowrap">{m.attemptsCount} tentatives</span>
@@ -151,7 +151,7 @@ function KpiCard({ title, value, hint }: { title: string; value: number | string
   return (
     <div className="aq-card-soft p-4">
       <div className="text-sm text-neutral-500">{title}</div>
-      <div className="mt-1 text-2xl font-extrabold text-white">{value}</div>
+      <div className="mt-1 text-2xl font-extrabold text-slate-900">{value}</div>
       {hint ? <div className="mt-1 text-xs text-neutral-400">{hint}</div> : null}
     </div>
   );

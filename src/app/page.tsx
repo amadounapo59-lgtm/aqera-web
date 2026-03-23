@@ -52,10 +52,10 @@ export default function LoginPage() {
       <div className="w-full max-w-md aq-card p-8">
         <div className="mb-6">
           <div className="flex items-center gap-3">
-            <img src="/aqera-logo.png" alt="AQERA" className="h-11 w-11 rounded-2xl border border-white/10 object-contain bg-white/5" />
+            <img src="/aqera-logo.png" alt="AQERA" className="h-11 w-11 rounded-2xl border border-slate-200 object-contain bg-slate-50" />
             <div>
-              <div className="text-2xl font-bold tracking-tight text-white">AQERA</div>
-              <div className="text-sm text-white/60">Dashboard (Admin / Brand / Agency)</div>
+              <div className="text-2xl font-bold tracking-tight text-slate-900">AQERA</div>
+              <div className="text-sm text-slate-500">Dashboard (Admin / Brand / Agency)</div>
             </div>
           </div>
         </div>
@@ -66,7 +66,7 @@ export default function LoginPage() {
 
         <form onSubmit={onSubmit} className="space-y-4">
           <div>
-            <label className="text-sm font-semibold text-white/80">Email</label>
+            <label className="text-sm font-semibold text-slate-700">Email</label>
             <input
               className="mt-1.5 aq-input"
               value={email}
@@ -77,7 +77,7 @@ export default function LoginPage() {
             />
           </div>
           <div>
-            <label className="text-sm font-semibold text-white/80">Mot de passe</label>
+            <label className="text-sm font-semibold text-slate-700">Mot de passe</label>
             <input
               className="mt-1.5 aq-input"
               value={password}
@@ -93,7 +93,7 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="text-xs text-white/50 mt-5">
+        <div className="text-xs text-slate-400 mt-5">
           API: <span className="font-mono">{process.env.NEXT_PUBLIC_API_BASE_URL || 'http://192.168.1.187:3000'}</span>
         </div>
 

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useMemo } from 'react';
 import Link from 'next/link';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams, usePathname, useRouter } from 'next/navigation';
 import {
   BarChart,
   Bar,
@@ -13,24 +13,8 @@ import {
   Cell,
 } from 'recharts';
 import { brandGetCampaign, brandGetCampaignStats, trackScreenView } from '@/lib/api';
-import { clearAuth } from '@/lib/auth';
 import type { CampaignStatsResponse } from '@/lib/api';
-
-function BrandNav() {
-  const router = useRouter();
-  return (
-    <nav className="flex items-center gap-1 flex-wrap">
-      <Link href="/brand" className="aq-nav-link">Tableau de bord</Link>
-      <Link href="/brand/missions" className="aq-nav-link">Missions</Link>
-      <Link href="/brand/campaigns" className="aq-nav-link active">Campaigns</Link>
-      <Link href="/brand/ai-campaign" className="aq-nav-link">AI Campaign Builder</Link>
-      <Link href="/brand/staff" className="aq-nav-link">Employés</Link>
-      <Link href="/brand/redeem" className="aq-nav-link">Valider une carte</Link>
-      <Link href="/brand/settings" className="aq-nav-link">Paramètres</Link>
-      <button type="button" onClick={() => { clearAuth(); router.replace('/'); }} className="aq-btn text-red-300 hover:text-red-200">Déconnexion</button>
-    </nav>
-  );
-}
+import { BrandTopNav } from '@/components/BrandTopNav';
 
 const ACTION_LABELS: Record<string, string> = {
   LIKE: 'Likes',
@@ -42,6 +26,7 @@ const ACTION_LABELS: Record<string, string> = {
 
 export default function CampaignAnalyticsPage() {
   const params = useParams();
+  const pathname = usePathname();
   const router = useRouter();
   const campaignId = params?.campaignId ? Number(params.campaignId) : null;
   const [loading, setLoading] = useState(true);
@@ -93,7 +78,7 @@ export default function CampaignAnalyticsPage() {
   if (campaignId == null || !Number.isFinite(campaignId)) {
     return (
       <main className="aq-main min-h-screen p-6">
-        <p className="text-white/70">ID de campagne invalide.</p>
+        <p className="text-slate-600">ID de campagne invalide.</p>
         <Link href="/brand/campaigns" className="text-[rgb(var(--aq-primary))] underline mt-2 inline-block">
           Retour aux campagnes
         </Link>
@@ -137,23 +122,23 @@ export default function CampaignAnalyticsPage() {
             <img
               src="/aqera-logo.png"
               alt="AQERA"
-              className="h-9 w-9 rounded-xl border border-white/10 object-contain bg-white/5 shrink-0"
+              className="h-9 w-9 rounded-xl border border-slate-200 object-contain bg-slate-50 shrink-0"
             />
             <div>
-              <div className="text-xs font-semibold text-white/60">AQERA</div>
-              <div className="text-lg font-bold text-white">Campaign Analytics</div>
+              <div className="text-xs font-semibold text-slate-500">AQERA</div>
+              <div className="text-lg font-bold text-slate-900">Campaign Analytics</div>
             </div>
           </div>
-          <BrandNav />
+          <BrandTopNav activePath={pathname || ''} />
         </div>
       </header>
 
       <div className="mx-auto max-w-6xl p-6">
         <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <Link href="/brand/campaigns" className="text-sm text-white/70 hover:text-white">← Campagnes</Link>
+            <Link href="/brand/campaigns" className="text-sm text-slate-600 hover:text-slate-900">← Campagnes</Link>
             <Link href={`/brand/campaigns/${campaignId}/roi`} className="text-sm font-medium text-[rgb(var(--aq-primary))] hover:underline">ROI</Link>
-            <h1 className="text-2xl font-bold text-white">{s.campaignName}</h1>
+            <h1 className="text-2xl font-bold text-slate-900">{s.campaignName}</h1>
           </div>
           <button
             type="button"
@@ -173,7 +158,7 @@ export default function CampaignAnalyticsPage() {
 
         {/* SECTION 1 — Campaign Summary */}
         <section className="mb-6 aq-card p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Résumé de la campagne</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Résumé de la campagne</h2>
           <div className="flex flex-wrap gap-4 items-center">
             <span
               className={`rounded-full px-3 py-1 text-xs font-semibold ${
@@ -184,16 +169,16 @@ export default function CampaignAnalyticsPage() {
             </span>
             <div className="flex gap-6 flex-wrap">
               <div>
-                <span className="text-sm text-white/50">Budget</span>
-                <p className="font-semibold text-white">{(s.budgetCents / 100).toFixed(2)} $</p>
+                <span className="text-sm text-slate-400">Budget</span>
+                <p className="font-semibold text-slate-900">{(s.budgetCents / 100).toFixed(2)} $</p>
               </div>
               <div>
-                <span className="text-sm text-white/50">Dépensé</span>
-                <p className="font-semibold text-white">{(s.spentCents / 100).toFixed(2)} $</p>
+                <span className="text-sm text-slate-400">Dépensé</span>
+                <p className="font-semibold text-slate-900">{(s.spentCents / 100).toFixed(2)} $</p>
               </div>
               <div>
-                <span className="text-sm text-white/50">Restant</span>
-                <p className="font-semibold text-white">{(s.remainingCents / 100).toFixed(2)} $</p>
+                <span className="text-sm text-slate-400">Restant</span>
+                <p className="font-semibold text-slate-900">{(s.remainingCents / 100).toFixed(2)} $</p>
               </div>
             </div>
           </div>
@@ -201,13 +186,13 @@ export default function CampaignAnalyticsPage() {
 
         {/* SECTION 2 — Action Progress */}
         <section className="mb-6 aq-card p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Progression des actions</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Progression des actions</h2>
           <div className="space-y-4">
             {Object.entries(s.actions ?? {}).map(([code, { completed, target }]) => (
               <div key={code}>
                 <div className="flex justify-between text-sm mb-1">
-                  <span className="font-medium text-white/80">{ACTION_LABELS[code] ?? code}</span>
-                  <span className="text-white/70">
+                  <span className="font-medium text-slate-700">{ACTION_LABELS[code] ?? code}</span>
+                  <span className="text-slate-600">
                     {completed} / {target}
                   </span>
                 </div>
@@ -220,30 +205,30 @@ export default function CampaignAnalyticsPage() {
               </div>
             ))}
             {(!s.actions || Object.keys(s.actions).length === 0) && (
-              <p className="text-sm text-white/50">Aucune action pour l’instant.</p>
+              <p className="text-sm text-slate-400">Aucune action pour l’instant.</p>
             )}
           </div>
         </section>
 
         {/* SECTION 3 — Cost Per Action */}
         <section className="mb-6 aq-card p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Coût par action</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Coût par action</h2>
           <div className="flex flex-wrap gap-6">
             {Object.entries(s.costPerAction ?? {}).map(([code, cents]) => (
               <div key={code}>
-                <span className="text-sm text-white/50">{ACTION_LABELS[code] ?? code}</span>
-                <p className="font-semibold text-white">{(cents / 100).toFixed(2)} $</p>
+                <span className="text-sm text-slate-400">{ACTION_LABELS[code] ?? code}</span>
+                <p className="font-semibold text-slate-900">{(cents / 100).toFixed(2)} $</p>
               </div>
             ))}
             {(!s.costPerAction || Object.keys(s.costPerAction).length === 0) && (
-              <p className="text-sm text-white/50">—</p>
+              <p className="text-sm text-slate-400">—</p>
             )}
           </div>
         </section>
 
         {/* SECTION 4 — Activity Chart */}
         <section className="mb-6 aq-card p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Activité quotidienne</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Activité quotidienne</h2>
           {chartData.length > 0 ? (
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -263,14 +248,14 @@ export default function CampaignAnalyticsPage() {
               </ResponsiveContainer>
             </div>
           ) : (
-            <p className="text-sm text-white/50">Aucune donnée quotidienne pour l’instant.</p>
+            <p className="text-sm text-slate-400">Aucune donnée quotidienne pour l’instant.</p>
           )}
         </section>
 
         {/* SECTION 5 — AI Insights */}
         <section className="aq-card p-6">
-          <h2 className="text-lg font-bold text-white mb-4">AI Campaign Insights</h2>
-          <p className="text-white/80 text-sm">
+          <h2 className="text-lg font-bold text-slate-900 mb-4">AI Campaign Insights</h2>
+          <p className="text-slate-700 text-sm">
             {aiInsight ??
               'Une fois que des missions seront validées, des recommandations personnalisées apparaîtront ici.'}
           </p>

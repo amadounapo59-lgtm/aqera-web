@@ -95,7 +95,7 @@ export default function AdminBrandsPage() {
     <AppShell title="Comptes marque" nav={ADMIN_NAV} allowRoles={['ADMIN']}>
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-white">Comptes marque</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Comptes marque</h1>
           <p className="text-sm text-neutral-500 mt-0.5">
             Suspendre ou supprimer un compte marque. Suspendu = la marque ne peut plus se connecter ni utiliser l&apos;API. Supprimé = statut DELETED + mots de passe des utilisateurs liés effacés.
           </p>
@@ -128,14 +128,14 @@ export default function AdminBrandsPage() {
         <div className="mt-6 text-sm text-neutral-500">Chargement…</div>
       ) : (
         <div className="mt-6 overflow-x-auto">
-          <table className="w-full border-collapse rounded-xl border border-white/10">
+          <table className="w-full border-collapse rounded-xl border border-slate-200">
             <thead>
-              <tr className="bg-white/5 text-left text-sm font-semibold text-white/80">
-                <th className="border-b border-white/10 p-3">Marque</th>
-                <th className="border-b border-white/10 p-3">Statut</th>
-                <th className="border-b border-white/10 p-3">Utilisateurs</th>
-                <th className="border-b border-white/10 p-3">Missions / Cartes</th>
-                <th className="border-b border-white/10 p-3">Actions</th>
+              <tr className="bg-slate-50 text-left text-sm font-semibold text-slate-700">
+                <th className="border-b border-slate-200 p-3">Marque</th>
+                <th className="border-b border-slate-200 p-3">Statut</th>
+                <th className="border-b border-slate-200 p-3">Utilisateurs</th>
+                <th className="border-b border-slate-200 p-3">Missions / Cartes</th>
+                <th className="border-b border-slate-200 p-3">Actions</th>
               </tr>
             </thead>
             <tbody>

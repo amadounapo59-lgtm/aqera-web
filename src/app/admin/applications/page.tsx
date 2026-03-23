@@ -71,7 +71,7 @@ export default function AdminBrandApplicationsPage() {
     <AppShell title="Demandes marques" nav={ADMIN_NAV} allowRoles={['ADMIN']}>
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-white">{title}</h1>
+          <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
           <p className="text-sm text-neutral-500 mt-1">
             Ici tu reçois les demandes “Marque partenaire” (email + infos établissement), puis tu approuves/refuses.
           </p>
@@ -103,7 +103,7 @@ export default function AdminBrandApplicationsPage() {
 
       <div className="mt-6 aq-card overflow-hidden p-0">
         <table className="w-full text-sm">
-          <thead className="bg-white/5 border-b border-white/10">
+          <thead className="bg-slate-50 border-b border-slate-200">
             <tr>
               <th className="text-left p-3 text-neutral-600 font-semibold">Marque</th>
               <th className="text-left p-3 text-neutral-600 font-semibold">Contact</th>
@@ -121,13 +121,13 @@ export default function AdminBrandApplicationsPage() {
               </tr>
             ) : (
               items.map((it) => (
-                <tr key={it.id} className="border-b border-white/10 hover:bg-white/5">
+                <tr key={it.id} className="border-b border-slate-200 hover:bg-slate-50">
                   <td className="p-3">
-                    <div className="font-semibold text-white">{(it as any).brandName ?? (it as any).businessName ?? "—"}</div>
+                    <div className="font-semibold text-slate-900">{(it as any).brandName ?? (it as any).businessName ?? "—"}</div>
                     <div className="text-xs text-neutral-500">{(it as any).category ?? (it as any).notes ?? '—'}</div>
                   </td>
                   <td className="p-3">
-                    <div className="text-white">{it.contactName || '—'}</div>
+                    <div className="text-slate-900">{it.contactName || '—'}</div>
                     <div className="text-xs text-neutral-500">{(it as any).contactEmail ?? (it as any).email ?? "—"}</div>
                     <div className="text-xs text-neutral-500">{it.phone || '—'}</div>
                   </td>

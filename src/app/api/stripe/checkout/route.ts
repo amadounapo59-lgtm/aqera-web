@@ -1,23 +1,25 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getStripe, getPlanFromKey, PRICE_ID_ENV, BillingPlanKey } from '@/lib/stripeServer';
+import { getStripe, getPlanFromKey, PRICE_ID_ENV, trialDays, type BillingPlanKey } from '@/lib/stripeServer';
 
 // POST /api/stripe/checkout
-// Body: { planKey: 'BRAND_STARTER' | ... }
-// Creates a Stripe Checkout Session with a 14-day trial.
+// Body optionnel : { planKey?: 'AQERA_SUBSCRIPTION' } — un seul plan commercial.
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const planKey = body?.planKey as BillingPlanKey;
-    if (!planKey || !(planKey in PRICE_ID_ENV)) {
-      return NextResponse.json({ error: 'planKey invalide' }, { status: 400 });
+    let planKey: BillingPlanKey = 'AQERA_SUBSCRIPTION';
+    try {
+      const body = await req.json();
+      if (body?.planKey && body.planKey in PRICE_ID_ENV) {
+        planKey = body.planKey as BillingPlanKey;
+      }
+    } catch {
+      // corps vide ou JSON invalide → plan par défaut
     }
 
     const stripe = getStripe();
     const plan = getPlanFromKey(planKey);
     const priceId = PRICE_ID_ENV[planKey];
 
-    // URLs
     const origin = req.nextUrl.origin;
     const successUrl = `${origin}/billing/success?session_id={CHECKOUT_SESSION_ID}`;
     const cancelUrl = `${origin}/billing?canceled=1`;
@@ -26,11 +28,10 @@ export async function POST(req: NextRequest) {
     if (priceId) {
       lineItem = { price: priceId, quantity: 1 };
     } else {
-      // Dev-friendly: create price dynamically (requires secret key with permissions).
       lineItem = {
         quantity: 1,
         price_data: {
-          currency: 'cad',
+          currency: plan.currency,
           unit_amount: plan.amountCents,
           product_data: { name: plan.label },
           recurring: { interval: 'month' },
@@ -44,12 +45,10 @@ export async function POST(req: NextRequest) {
       success_url: successUrl,
       cancel_url: cancelUrl,
       subscription_data: {
-        trial_period_days: 14,
+        trial_period_days: trialDays(),
+        metadata: { planKey },
       },
-      // You can attach metadata to link it later to a Brand/Agency account.
-      metadata: {
-        planKey,
-      },
+      metadata: { planKey },
     });
 
     return NextResponse.json({ url: session.url });

@@ -91,7 +91,7 @@ export default function AdminAnalyticsPage() {
     <AppShell title="Analytics KPI V2/V3" nav={ADMIN_NAV} allowRoles={['ADMIN']}>
       <div className="flex flex-col gap-8">
         <div className="flex items-center justify-between flex-wrap gap-4">
-          <h1 className="text-2xl font-bold text-white">Analytics KPI V2 & V3</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Analytics KPI V2 & V3</h1>
           <button type="button" onClick={load} disabled={loading} className="aq-btn">
             {loading ? 'Chargement…' : 'Rafraîchir'}
           </button>
@@ -102,7 +102,7 @@ export default function AdminAnalyticsPage() {
 
         {/* Recompute */}
         <section className="aq-card p-5">
-          <h2 className="text-lg font-bold text-white mb-4">Recalcul manuel</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Recalcul manuel</h2>
           <div className="flex flex-wrap items-end gap-4">
             <label className="flex flex-col gap-1">
               <span className="text-sm text-neutral-600">Date (YYYY-MM-DD)</span>
@@ -142,14 +142,14 @@ export default function AdminAnalyticsPage() {
 
         {/* Daily metrics KPI V2 */}
         <section className="aq-card p-5">
-          <h2 className="text-lg font-bold text-white mb-4">Métriques journalières (KPI V2)</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Métriques journalières (KPI V2)</h2>
           {dailyMetrics.length === 0 && !loading ? (
             <p className="text-neutral-500">Aucune métrique. Lancez un recalcul ou attendez des événements.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
                 <thead>
-                  <tr className="border-b border-white/10">
+                  <tr className="border-b border-slate-200">
                     <th className="text-left py-2 pr-4">Date</th>
                     <th className="text-right py-2 px-2">DAU</th>
                     <th className="text-right py-2 px-2">Nouveaux</th>
@@ -191,14 +191,14 @@ export default function AdminAnalyticsPage() {
 
         {/* User scores (TrustScore) */}
         <section className="aq-card p-5">
-          <h2 className="text-lg font-bold text-white mb-4">User Scores (TrustScore KPI V3)</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">User Scores (TrustScore KPI V3)</h2>
           {userScores.length === 0 && !loading ? (
             <p className="text-neutral-500">Aucun score. Cochez « User scores » et lancez un recalcul.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
                 <thead>
-                  <tr className="border-b border-white/10">
+                  <tr className="border-b border-slate-200">
                     <th className="text-left py-2 pr-4">Email</th>
                     <th className="text-right py-2 px-2">TrustScore</th>
                     <th className="text-right py-2 px-2">Risque</th>
@@ -238,14 +238,14 @@ export default function AdminAnalyticsPage() {
 
         {/* Mission performance */}
         <section className="aq-card p-5">
-          <h2 className="text-lg font-bold text-white mb-4">Performance par type de mission (7j)</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Performance par type de mission (7j)</h2>
           {missionPerf.length === 0 && !loading ? (
             <p className="text-neutral-500">Aucune donnée. Cochez « Mission performance » et lancez un recalcul.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
                 <thead>
-                  <tr className="border-b border-white/10">
+                  <tr className="border-b border-slate-200">
                     <th className="text-left py-2 pr-4">Type</th>
                     <th className="text-left py-2 px-2">Plateforme</th>
                     <th className="text-right py-2 px-2">Vues 7j</th>

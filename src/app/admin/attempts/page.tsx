@@ -64,8 +64,8 @@ export default function AdminAttemptsPage() {
     >
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-white">Approvals missions</h1>
-          <p className="text-sm text-white/60 mt-0.5">Valide les missions en attente et crédite le wallet.</p>
+          <h1 className="text-2xl font-bold text-slate-900">Approvals missions</h1>
+          <p className="text-sm text-slate-500 mt-0.5">Valide les missions en attente et crédite le wallet.</p>
         </div>
         <div className="flex items-center gap-2">
           <select
@@ -95,22 +95,22 @@ export default function AdminAttemptsPage() {
         </div>
 
         {loading ? (
-          <div className="p-6 text-sm text-white/60">Chargement...</div>
+          <div className="p-6 text-sm text-slate-500">Chargement...</div>
         ) : items.length === 0 ? (
-          <div className="p-6 text-sm text-white/60">Aucune tentative.</div>
+          <div className="p-6 text-sm text-slate-500">Aucune tentative.</div>
         ) : (
           items.map((a) => (
             <div key={a.id} className="aq-table-row grid grid-cols-12">
               <div className="col-span-3">
-                <div className="font-semibold text-white">{a.mission?.title || `Mission #${a.missionId}`}</div>
-                <div className="text-xs text-white/60">{a.mission?.missionType?.label || a.mission?.missionType?.code}</div>
+                <div className="font-semibold text-slate-900">{a.mission?.title || `Mission #${a.missionId}`}</div>
+                <div className="text-xs text-slate-500">{a.mission?.missionType?.label || a.mission?.missionType?.code}</div>
               </div>
               <div className="col-span-3">
-                <div className="font-medium text-white">{a.user?.name || a.user?.email}</div>
-                <div className="text-xs text-white/60">{a.user?.email}</div>
+                <div className="font-medium text-slate-900">{a.user?.name || a.user?.email}</div>
+                <div className="text-xs text-slate-500">{a.user?.email}</div>
               </div>
-              <div className="col-span-2 text-white/60">{a.mission?.brand?.name || '-'}</div>
-              <div className="col-span-2 text-xs text-white/60">{new Date(a.createdAt).toLocaleString()}</div>
+              <div className="col-span-2 text-slate-500">{a.mission?.brand?.name || '-'}</div>
+              <div className="col-span-2 text-xs text-slate-500">{new Date(a.createdAt).toLocaleString()}</div>
               <div className="col-span-2 flex justify-end gap-2">
                 {status === 'PENDING' ? (
                   <>
@@ -130,7 +130,7 @@ export default function AdminAttemptsPage() {
                     </button>
                   </>
                 ) : (
-                  <span className="text-xs text-white/60">{a.status}</span>
+                  <span className="text-xs text-slate-500">{a.status}</span>
                 )}
               </div>
             </div>

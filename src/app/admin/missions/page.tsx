@@ -73,7 +73,7 @@ export default function AdminMissionsPage() {
     <AppShell title="Campagne marque à approuver" nav={ADMIN_NAV} allowRoles={['ADMIN']}>
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-white">Campagne marque à approuver</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Campagne marque à approuver</h1>
           <p className="text-sm text-neutral-500 mt-0.5">
             Les missions créées par les marques sont en attente. Approuve-les pour qu&apos;elles soient visibles côté utilisateurs.
           </p>
@@ -119,7 +119,7 @@ export default function AdminMissionsPage() {
           items.map((m) => (
             <div key={m.id} className="aq-table-row grid grid-cols-12 gap-2">
               <div className="col-span-3">
-                <div className="font-semibold text-white">{m.title}</div>
+                <div className="font-semibold text-slate-900">{m.title}</div>
                 <div className="text-xs text-neutral-500 truncate max-w-[200px]" title={m.actionUrl}>
                   {m.actionUrl}
                 </div>

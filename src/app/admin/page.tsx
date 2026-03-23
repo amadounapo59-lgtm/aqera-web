@@ -117,9 +117,9 @@ export default function AdminOverviewPage() {
             href={c.href}
             className="block aq-stat-card p-5 hover:border-[rgba(120,160,255,0.25)]"
           >
-            <div className="text-sm text-white/60">{c.desc}</div>
-            <div className="mt-2 text-lg font-semibold text-white">{c.title}</div>
-            <div className="mt-1 text-3xl font-extrabold text-white">{c.value}</div>
+            <div className="text-sm text-slate-500">{c.desc}</div>
+            <div className="mt-2 text-lg font-semibold text-slate-900">{c.title}</div>
+            <div className="mt-1 text-3xl font-extrabold text-slate-900">{c.value}</div>
             <div className="mt-4">
               <span className="aq-btn-primary inline-flex">{c.cta}</span>
             </div>
@@ -127,7 +127,7 @@ export default function AdminOverviewPage() {
         ))}
       </div>
 
-      <div className="mt-8 text-sm text-white/50">
+      <div className="mt-8 text-sm text-slate-400">
         Prochaines étapes côté backend: endpoints Admin pour <b>Brands</b> (demandes + approve) et endpoints <b>Stats</b>.
       </div>
     </AppShell>

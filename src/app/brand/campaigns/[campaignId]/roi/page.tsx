@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { useParams, usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import {
   brandGetCampaignRoi,
@@ -10,24 +10,8 @@ import {
   brandPatchSettings,
   trackScreenView,
 } from '@/lib/api';
-import { clearAuth } from '@/lib/auth';
 import type { CampaignRoiResponse, BrandSettingsResponse } from '@/lib/api';
-
-function BrandNav() {
-  const router = useRouter();
-  return (
-    <nav className="flex items-center gap-1 flex-wrap">
-      <Link href="/brand" className="aq-nav-link">Tableau de bord</Link>
-      <Link href="/brand/missions" className="aq-nav-link">Missions</Link>
-      <Link href="/brand/campaigns" className="aq-nav-link active">Campaigns</Link>
-      <Link href="/brand/ai-campaign" className="aq-nav-link">AI Campaign Builder</Link>
-      <Link href="/brand/staff" className="aq-nav-link">Employés</Link>
-      <Link href="/brand/redeem" className="aq-nav-link">Valider une carte</Link>
-      <Link href="/brand/settings" className="aq-nav-link">Paramètres</Link>
-      <button type="button" onClick={() => { clearAuth(); router.replace('/'); }} className="aq-btn text-red-300 hover:text-red-200">Déconnexion</button>
-    </nav>
-  );
-}
+import { BrandTopNav } from '@/components/BrandTopNav';
 
 const GRADE_COLOR: Record<string, string> = {
   EXCELLENT: 'aq-badge-success',
@@ -55,6 +39,7 @@ const SUBSCORE_MAX: Record<string, number> = {
 
 export default function CampaignRoiPage() {
   const params = useParams();
+  const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
   const campaignId = params?.campaignId ? Number(params.campaignId) : null;
@@ -136,7 +121,7 @@ export default function CampaignRoiPage() {
   if (campaignId == null || !Number.isFinite(campaignId)) {
     return (
       <main className="aq-main min-h-screen p-6">
-        <p className="text-white/70">ID de campagne invalide.</p>
+        <p className="text-slate-600">ID de campagne invalide.</p>
         <Link href="/brand/campaigns" className="text-[rgb(var(--aq-accent))] underline mt-2 inline-block">Retour aux campagnes</Link>
       </main>
     );
@@ -145,7 +130,7 @@ export default function CampaignRoiPage() {
   if (loading && !roi) {
     return (
       <main className="aq-main min-h-screen p-6">
-        <div className="mx-auto max-w-6xl text-white/70">Chargement…</div>
+        <div className="mx-auto max-w-6xl text-slate-600">Chargement…</div>
       </main>
     );
   }
@@ -169,13 +154,13 @@ export default function CampaignRoiPage() {
       <header className="aq-topbar">
         <div className="mx-auto max-w-6xl px-6 py-3 flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-3">
-            <img src="/aqera-logo.png" alt="AQERA" className="h-9 w-9 rounded-xl border border-white/10 object-contain bg-white/5 shrink-0" />
+            <img src="/aqera-logo.png" alt="AQERA" className="h-9 w-9 rounded-xl border border-slate-200 object-contain bg-slate-50 shrink-0" />
             <div>
-              <div className="text-xs font-semibold text-white/60">AQERA</div>
-              <div className="text-lg font-bold text-white">Campaign ROI</div>
+              <div className="text-xs font-semibold text-slate-500">AQERA</div>
+              <div className="text-lg font-bold text-slate-900">Campaign ROI</div>
             </div>
           </div>
-          <BrandNav />
+          <BrandTopNav activePath={pathname || ''} />
         </div>
       </header>
 
@@ -191,9 +176,9 @@ export default function CampaignRoiPage() {
 
         <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <Link href={`/brand/campaigns/${campaignId}`} className="text-sm text-white/70 hover:text-white">← Analytics</Link>
-            <Link href="/brand/campaigns" className="text-sm text-white/70 hover:text-white">Campagnes</Link>
-            <h1 className="text-2xl font-bold text-white">{r.campaignName}</h1>
+            <Link href={`/brand/campaigns/${campaignId}`} className="text-sm text-slate-600 hover:text-slate-900">← Analytics</Link>
+            <Link href="/brand/campaigns" className="text-sm text-slate-600 hover:text-slate-900">Campagnes</Link>
+            <h1 className="text-2xl font-bold text-slate-900">{r.campaignName}</h1>
           </div>
           <button type="button" onClick={load} disabled={loading} className="aq-btn">
             {loading ? 'Chargement…' : 'Rafraîchir'}
@@ -209,15 +194,15 @@ export default function CampaignRoiPage() {
               <span className="text-4xl font-extrabold text-[rgb(var(--aq-accent))]">{r.roiScore}</span>
             </div>
             <div>
-              <h2 className="text-lg font-bold text-white">Score ROI</h2>
+              <h2 className="text-lg font-bold text-slate-900">Score ROI</h2>
               <span className={`inline-block mt-1 rounded-full px-3 py-1 text-sm font-semibold ${GRADE_COLOR[r.grade] ?? 'aq-badge-muted'}`}>
                 {r.grade}
               </span>
-              <p className="text-sm text-white/60 mt-2">Dépensé: <strong>{(r.metrics.totalSpentCents / 100).toFixed(2)} $</strong></p>
+              <p className="text-sm text-slate-500 mt-2">Dépensé: <strong>{(r.metrics.totalSpentCents / 100).toFixed(2)} $</strong></p>
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <span className={`text-sm font-medium ${r.trend === 'UP' ? 'text-green-400' : r.trend === 'DOWN' ? 'text-red-400' : 'text-white/50'}`}>
+            <span className={`text-sm font-medium ${r.trend === 'UP' ? 'text-green-400' : r.trend === 'DOWN' ? 'text-red-400' : 'text-slate-400'}`}>
               {r.trend === 'UP' ? '↑ En hausse' : r.trend === 'DOWN' ? '↓ En baisse' : '→ Stable'}
             </span>
             <button type="button" onClick={() => setShowAdvanced((v) => !v)} className="aq-btn">
@@ -228,32 +213,32 @@ export default function CampaignRoiPage() {
 
         {/* Simple: 2) 4 key metrics */}
         <section className="mb-6 aq-card p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Métriques clés</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Métriques clés</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Actions approuvées</p>
-              <p className="font-bold text-white">{r.metrics.approvedActions}</p>
+              <p className="text-xs text-slate-400">Actions approuvées</p>
+              <p className="font-bold text-slate-900">{r.metrics.approvedActions}</p>
             </div>
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Coût par action</p>
-              <p className="font-bold text-white">{(r.metrics.costPerActionCents / 100).toFixed(2)} $</p>
+              <p className="text-xs text-slate-400">Coût par action</p>
+              <p className="font-bold text-slate-900">{(r.metrics.costPerActionCents / 100).toFixed(2)} $</p>
             </div>
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Taux rejet %</p>
-              <p className="font-bold text-white">{r.metrics.rejectionRate}%</p>
+              <p className="text-xs text-slate-400">Taux rejet %</p>
+              <p className="font-bold text-slate-900">{r.metrics.rejectionRate}%</p>
             </div>
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Actions / jour</p>
-              <p className="font-bold text-white">{r.metrics.actionsPerDay.toFixed(2)}</p>
+              <p className="text-xs text-slate-400">Actions / jour</p>
+              <p className="font-bold text-slate-900">{r.metrics.actionsPerDay.toFixed(2)}</p>
             </div>
           </div>
         </section>
 
         {/* Simple: 3) Mission type progress bars */}
         <section className="mb-6 aq-card p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Par type de mission</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Par type de mission</h2>
           {r.breakdown.byMissionType.length === 0 ? (
-            <p className="text-sm text-white/50">Aucune donnée</p>
+            <p className="text-sm text-slate-400">Aucune donnée</p>
           ) : (
             <div className="space-y-3">
               {r.breakdown.byMissionType.map(({ missionType, count }) => {
@@ -262,8 +247,8 @@ export default function CampaignRoiPage() {
                 return (
                   <div key={missionType}>
                     <div className="flex justify-between text-sm mb-1">
-                      <span className="font-medium text-white/80">{missionType}</span>
-                      <span className="text-white/60">{count}</span>
+                      <span className="font-medium text-slate-700">{missionType}</span>
+                      <span className="text-slate-500">{count}</span>
                     </div>
                     <div className="h-2 rounded-full bg-white/10 overflow-hidden">
                       <div className="h-full rounded-full bg-[rgb(var(--aq-primary))]" style={{ width: `${pct}%` }} />
@@ -277,7 +262,7 @@ export default function CampaignRoiPage() {
 
         {/* Simple: 4) Trend chart */}
         <section className="mb-6 aq-card p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Activité quotidienne (approuvées)</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Activité quotidienne (approuvées)</h2>
           {chartData.length > 0 ? (
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -293,21 +278,21 @@ export default function CampaignRoiPage() {
               </ResponsiveContainer>
             </div>
           ) : (
-            <p className="text-sm text-white/50">Aucune donnée quotidienne.</p>
+            <p className="text-sm text-slate-400">Aucune donnée quotidienne.</p>
           )}
         </section>
 
         {/* Simple: 5) Top 3 insights */}
         <section className="mb-6 aq-card p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Recommandations</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Recommandations</h2>
           <ul className="space-y-2">
             {(r.insights ?? []).slice(0, 3).map((text, i) => (
-              <li key={i} className="flex gap-2 text-sm text-white/80">
+              <li key={i} className="flex gap-2 text-sm text-slate-700">
                 <span className="text-[rgb(var(--aq-primary))]">•</span>
                 {text}
               </li>
             ))}
-            {(r.insights ?? []).length === 0 && <p className="text-sm text-white/50">Aucune recommandation pour l’instant.</p>}
+            {(r.insights ?? []).length === 0 && <p className="text-sm text-slate-400">Aucune recommandation pour l’instant.</p>}
           </ul>
         </section>
 
@@ -315,7 +300,7 @@ export default function CampaignRoiPage() {
           <>
         {/* Advanced: Subscore bars */}
         <section className="mb-6 aq-card p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Sous-scores (max 100)</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Sous-scores (max 100)</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {Object.entries(r.subscores).map(([key, value]) => {
               const maxVal = SUBSCORE_MAX[key] ?? 10;
@@ -323,8 +308,8 @@ export default function CampaignRoiPage() {
               return (
                 <div key={key}>
                   <div className="flex justify-between text-sm mb-1">
-                    <span className="font-medium text-white/80">{SUBSCORE_NAMES[key] ?? key}</span>
-                    <span className="text-white/60">{value}</span>
+                    <span className="font-medium text-slate-700">{SUBSCORE_NAMES[key] ?? key}</span>
+                    <span className="text-slate-500">{value}</span>
                   </div>
                   <div className="h-2 rounded-full bg-white/10 overflow-hidden">
                     <div
@@ -340,31 +325,31 @@ export default function CampaignRoiPage() {
 
         {/* 3) Metrics grid */}
         <section className="mb-6 aq-card p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Métriques</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Métriques</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Actions approuvées</p>
-              <p className="font-bold text-white">{r.metrics.approvedActions}</p>
+              <p className="text-xs text-slate-400">Actions approuvées</p>
+              <p className="font-bold text-slate-900">{r.metrics.approvedActions}</p>
             </div>
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Rejetées / En attente</p>
-              <p className="font-bold text-white">{r.metrics.rejectedActions} / {r.metrics.pendingActions}</p>
+              <p className="text-xs text-slate-400">Rejetées / En attente</p>
+              <p className="font-bold text-slate-900">{r.metrics.rejectedActions} / {r.metrics.pendingActions}</p>
             </div>
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Coût par action</p>
-              <p className="font-bold text-white">{(r.metrics.costPerActionCents / 100).toFixed(2)} $</p>
+              <p className="text-xs text-slate-400">Coût par action</p>
+              <p className="font-bold text-slate-900">{(r.metrics.costPerActionCents / 100).toFixed(2)} $</p>
             </div>
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Actions / jour</p>
-              <p className="font-bold text-white">{r.metrics.actionsPerDay.toFixed(2)}</p>
+              <p className="text-xs text-slate-400">Actions / jour</p>
+              <p className="font-bold text-slate-900">{r.metrics.actionsPerDay.toFixed(2)}</p>
             </div>
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Taux rejet %</p>
-              <p className="font-bold text-white">{r.metrics.rejectionRate}%</p>
+              <p className="text-xs text-slate-400">Taux rejet %</p>
+              <p className="font-bold text-slate-900">{r.metrics.rejectionRate}%</p>
             </div>
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Dépensé total</p>
-              <p className="font-bold text-white">{(r.metrics.totalSpentCents / 100).toFixed(2)} $</p>
+              <p className="text-xs text-slate-400">Dépensé total</p>
+              <p className="font-bold text-slate-900">{(r.metrics.totalSpentCents / 100).toFixed(2)} $</p>
             </div>
           </div>
         </section>
@@ -372,9 +357,9 @@ export default function CampaignRoiPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
           {/* 4) Platform breakdown */}
           <section className="aq-card p-6">
-            <h2 className="text-lg font-bold text-white mb-4">Par plateforme</h2>
+            <h2 className="text-lg font-bold text-slate-900 mb-4">Par plateforme</h2>
             {r.breakdown.byPlatform.length === 0 ? (
-              <p className="text-sm text-white/50">Aucune donnée</p>
+              <p className="text-sm text-slate-400">Aucune donnée</p>
             ) : (
               <ul className="space-y-2">
                 {r.breakdown.byPlatform.map(({ platform, count }) => (
@@ -388,9 +373,9 @@ export default function CampaignRoiPage() {
           </section>
           {/* 5) Mission type breakdown */}
           <section className="aq-card p-6">
-            <h2 className="text-lg font-bold text-white mb-4">Par type de mission</h2>
+            <h2 className="text-lg font-bold text-slate-900 mb-4">Par type de mission</h2>
             {r.breakdown.byMissionType.length === 0 ? (
-              <p className="text-sm text-white/50">Aucune donnée</p>
+              <p className="text-sm text-slate-400">Aucune donnée</p>
             ) : (
               <ul className="space-y-2">
                 {r.breakdown.byMissionType.map(({ missionType, count }) => (
@@ -406,23 +391,23 @@ export default function CampaignRoiPage() {
 
         {/* 6) Benchmark comparison */}
         <section className="mb-6 aq-card p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Benchmark</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Benchmark</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">CPA moyen (toutes campagnes)</p>
-              <p className="font-bold text-white">{(r.benchmark.averageCPA / 100).toFixed(2)} $</p>
+              <p className="text-xs text-slate-400">CPA moyen (toutes campagnes)</p>
+              <p className="font-bold text-slate-900">{(r.benchmark.averageCPA / 100).toFixed(2)} $</p>
             </div>
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Taux rejet moyen</p>
-              <p className="font-bold text-white">{r.benchmark.averageRejectionRate}%</p>
+              <p className="text-xs text-slate-400">Taux rejet moyen</p>
+              <p className="font-bold text-slate-900">{r.benchmark.averageRejectionRate}%</p>
             </div>
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Actions/jour moyen</p>
-              <p className="font-bold text-white">{r.benchmark.averageActionsPerDay.toFixed(2)}</p>
+              <p className="text-xs text-slate-400">Actions/jour moyen</p>
+              <p className="font-bold text-slate-900">{r.benchmark.averageActionsPerDay.toFixed(2)}</p>
             </div>
           </div>
           {r.benchmark.campaignPerformanceVsAverage.length > 0 && (
-            <ul className="list-disc list-inside text-sm text-white/80">
+            <ul className="list-disc list-inside text-sm text-slate-700">
               {r.benchmark.campaignPerformanceVsAverage.map((s, i) => (
                 <li key={i}>{s}</li>
               ))}
@@ -432,38 +417,38 @@ export default function CampaignRoiPage() {
 
         {/* Projections */}
         <section className="mb-6 aq-card p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Projections (estimation pilote)</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Projections (estimation pilote)</h2>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Visites profil estimées</p>
-              <p className="font-bold text-white">{r.projections.estimatedProfileVisits}</p>
+              <p className="text-xs text-slate-400">Visites profil estimées</p>
+              <p className="font-bold text-slate-900">{r.projections.estimatedProfileVisits}</p>
             </div>
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Leads estimés</p>
-              <p className="font-bold text-white">{r.projections.estimatedLeads}</p>
+              <p className="text-xs text-slate-400">Leads estimés</p>
+              <p className="font-bold text-slate-900">{r.projections.estimatedLeads}</p>
             </div>
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Achats estimés</p>
-              <p className="font-bold text-white">{r.projections.estimatedPurchases}</p>
+              <p className="text-xs text-slate-400">Achats estimés</p>
+              <p className="font-bold text-slate-900">{r.projections.estimatedPurchases}</p>
             </div>
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">Revenu projeté</p>
-              <p className="font-bold text-white">{(r.projections.projectedRevenueCents / 100).toFixed(2)} $</p>
+              <p className="text-xs text-slate-400">Revenu projeté</p>
+              <p className="font-bold text-slate-900">{(r.projections.projectedRevenueCents / 100).toFixed(2)} $</p>
             </div>
             <div className="aq-card-soft p-3">
-              <p className="text-xs text-white/50">ROI multiple</p>
-              <p className="font-bold text-white">{r.projections.projectedRoiMultiple}x</p>
+              <p className="text-xs text-slate-400">ROI multiple</p>
+              <p className="font-bold text-slate-900">{r.projections.projectedRoiMultiple}x</p>
             </div>
           </div>
-          <p className="text-xs text-white/50 mt-2">{r.assumptions.note}</p>
+          <p className="text-xs text-slate-400 mt-2">{r.assumptions.note}</p>
         </section>
 
         {/* 9) AI Insights */}
         <section className="mb-6 aq-card p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Recommandations</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Recommandations</h2>
           <ul className="space-y-2">
             {(r.insights ?? []).map((text, i) => (
-              <li key={i} className="flex gap-2 text-sm text-white/80">
+              <li key={i} className="flex gap-2 text-sm text-slate-700">
                 <span className="text-[rgb(var(--aq-primary))]">•</span>
                 {text}
               </li>
@@ -473,22 +458,22 @@ export default function CampaignRoiPage() {
 
         {/* 10) Brand settings card */}
         <section className="aq-card p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Paramètres ROI (hypothèses)</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Paramètres ROI (hypothèses)</h2>
           <form onSubmit={saveSettings} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium text-white/80">AOV (¢)</label>
+              <label className="block text-sm font-medium text-slate-700">AOV (¢)</label>
               <input type="number" min={0} value={settingsForm.aovCents} onChange={(e) => setSettingsForm((s) => ({ ...s, aovCents: Number(e.target.value) || 0 }))} className="mt-1 w-full aq-input" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-white/80">Taux visite (bps)</label>
+              <label className="block text-sm font-medium text-slate-700">Taux visite (bps)</label>
               <input type="number" min={0} max={10000} value={settingsForm.visitRateBps} onChange={(e) => setSettingsForm((s) => ({ ...s, visitRateBps: Number(e.target.value) || 0 }))} className="mt-1 w-full aq-input" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-white/80">Taux lead (bps)</label>
+              <label className="block text-sm font-medium text-slate-700">Taux lead (bps)</label>
               <input type="number" min={0} max={10000} value={settingsForm.leadRateBps} onChange={(e) => setSettingsForm((s) => ({ ...s, leadRateBps: Number(e.target.value) || 0 }))} className="mt-1 w-full aq-input" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-white/80">Taux achat (bps)</label>
+              <label className="block text-sm font-medium text-slate-700">Taux achat (bps)</label>
               <input type="number" min={0} max={10000} value={settingsForm.purchaseRateBps} onChange={(e) => setSettingsForm((s) => ({ ...s, purchaseRateBps: Number(e.target.value) || 0 }))} className="mt-1 w-full aq-input" />
             </div>
             <div className="sm:col-span-2 lg:col-span-4">

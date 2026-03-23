@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 /*
-  AQERA Web — Premium dark-blue SaaS design system
-  Deep navy background, glass cards, strong contrast, modern fintech feel.
-  No changes to routes, API calls, or business logic.
+  AQERA Web — Premium light dashboard
+  Fond blanc / gris très clair, boutons bleu AQERA, texte slate pour lisibilité.
+  Variables CSS pour les composants .aq-* ; pas d’impact sur la logique métier.
 */
 
 @theme {
@@ -12,30 +12,29 @@
 }
 
 :root {
-  /* Backgrounds */
-  --aq-bg: 8 18 36;              /* #081224 */
-  --aq-bg-elevated: 13 27 52;    /* #0D1B34 */
-  --aq-card: 17 30 56;           /* rgba(17,30,56,0.88) - use with opacity in card */
-  --aq-card-border: 120 160 255;  /* rgba(120,160,255,0.12) */
+  /* Surfaces */
+  --aq-bg: 248 250 252; /* slate-50 */
+  --aq-bg-elevated: 255 255 255;
+  --aq-card: 255 255 255;
+  --aq-card-border: 226 232 240; /* slate-200 */
 
-  /* Primary & accent */
-  --aq-primary: 59 130 246;      /* #3B82F6 */
-  --aq-primary-dark: 37 99 235;  /* #2563EB hover */
-  --aq-accent: 96 165 250;        /* #60A5FA cyan */
-  --aq-dark-cta: 15 23 42;
+  /* Bleu AQERA */
+  --aq-primary: 37 99 235; /* blue-600 */
+  --aq-primary-dark: 29 78 216; /* blue-700 hover */
+  --aq-accent: 59 130 246; /* blue-500 liens / actifs */
+  --aq-dark-cta: 30 41 59; /* slate-800 bouton secondaire foncé */
 
-  /* Text */
-  --aq-text: 245 249 255;         /* #F5F9FF */
-  --aq-text-secondary: 230 238 255; /* rgba(230,238,255,0.72) */
-  --aq-muted: 230 238 255;       /* rgba(230,238,255,0.48) */
+  /* Texte */
+  --aq-text: 15 23 42; /* slate-900 */
+  --aq-text-secondary: 71 85 105; /* slate-600 */
+  --aq-muted: 100 116 139; /* slate-500 */
 
-  /* Status */
-  --aq-success: 16 185 129;       /* #10B981 */
-  --aq-pending: 245 158 11;       /* #F59E0B */
-  --aq-error: 239 68 68;          /* #EF4444 */
+  /* Statuts */
+  --aq-success: 5 150 105;
+  --aq-pending: 217 119 6;
+  --aq-error: 220 38 38;
 
-  /* Border / divider */
-  --aq-border: 120 160 255;
+  --aq-border: 226 232 240;
 }
 
 html,
@@ -48,12 +47,12 @@ body {
   background: rgb(var(--aq-bg));
 }
 
-/* Subtle radial gradient for depth (minimal, elegant) */
+/* Filtre léger premium (bleu très doux en haut) */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: radial-gradient(ellipse 120% 80% at 50% -20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%);
+  background: radial-gradient(ellipse 100% 60% at 50% -10%, rgba(37, 99, 235, 0.06) 0%, transparent 55%);
   pointer-events: none;
   z-index: 0;
 }
@@ -65,31 +64,32 @@ body::before {
 
   .aq-card {
     @apply rounded-[18px] border shadow-lg;
-    background: rgba(17, 30, 56, 0.88);
-    border-color: rgba(120, 160, 255, 0.12);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25), 0 0 1px rgba(120, 160, 255, 0.08);
+    background: rgb(var(--aq-card));
+    border-color: rgb(var(--aq-card-border));
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06), 0 0 1px rgba(15, 23, 42, 0.04);
   }
 
   .aq-card-soft {
     @apply rounded-[18px] border;
-    background: rgba(17, 30, 56, 0.6);
-    border-color: rgba(120, 160, 255, 0.1);
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgb(var(--aq-card-border));
   }
 
   .aq-btn {
     @apply inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold transition;
-    border: 1px solid rgba(120, 160, 255, 0.25);
-    background: rgba(13, 27, 52, 0.9);
-    color: rgba(230, 238, 255, 0.9);
+    border: 1px solid rgb(var(--aq-border));
+    background: rgb(var(--aq-bg-elevated));
+    color: rgb(var(--aq-text-secondary));
   }
 
   .aq-btn:hover {
-    background: rgba(30, 50, 90, 0.95);
-    border-color: rgba(120, 160, 255, 0.35);
+    background: rgb(248 250 252);
+    border-color: rgb(203 213 225);
+    color: rgb(var(--aq-text));
   }
 
   .aq-btn-primary {
-    @apply inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition;
+    @apply inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition shadow-sm;
     background: rgb(var(--aq-primary));
     border: none;
   }
@@ -114,18 +114,18 @@ body::before {
 
   .aq-input {
     @apply w-full rounded-xl px-3 py-2.5 text-sm outline-none transition;
-    background: rgba(13, 27, 52, 0.8);
-    border: 1px solid rgba(120, 160, 255, 0.15);
+    background: rgb(var(--aq-bg-elevated));
+    border: 1px solid rgb(var(--aq-border));
     color: rgb(var(--aq-text));
   }
 
   .aq-input::placeholder {
-    color: rgba(230, 238, 255, 0.4);
+    color: rgb(var(--aq-muted));
   }
 
   .aq-input:focus {
     border-color: rgb(var(--aq-primary));
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
   }
 
   select.aq-input option {
@@ -135,111 +135,111 @@ body::before {
 
   .aq-pill {
     @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold;
-    background: rgba(13, 27, 52, 0.9);
-    border: 1px solid rgba(120, 160, 255, 0.15);
-    color: rgba(230, 238, 255, 0.85);
+    background: rgb(241 245 249);
+    border: 1px solid rgb(var(--aq-border));
+    color: rgb(var(--aq-text-secondary));
   }
 
   .aq-nav-link {
     @apply text-sm font-semibold transition rounded-lg px-3 py-2;
-    color: rgba(230, 238, 255, 0.72);
+    color: rgb(var(--aq-text-secondary));
   }
 
   .aq-nav-link:hover {
-    color: rgb(var(--aq-text));
-    background: rgba(59, 130, 246, 0.08);
+    color: rgb(var(--aq-primary));
+    background: rgba(37, 99, 235, 0.08);
   }
 
   .aq-nav-link.active {
-    color: rgb(var(--aq-accent));
-    background: rgba(59, 130, 246, 0.15);
+    color: rgb(var(--aq-primary));
+    background: rgba(37, 99, 235, 0.12);
+    font-weight: 700;
   }
 
   .aq-alert-error {
     @apply rounded-xl border p-3 text-sm;
-    border-color: rgba(239, 68, 68, 0.4);
-    background: rgba(239, 68, 68, 0.12);
-    color: #fca5a5;
+    border-color: rgba(220, 38, 38, 0.35);
+    background: rgba(254, 226, 226, 0.85);
+    color: rgb(127 29 29);
   }
 
   .aq-alert-success {
     @apply rounded-xl border p-3 text-sm;
-    border-color: rgba(16, 185, 129, 0.4);
-    background: rgba(16, 185, 129, 0.12);
-    color: #6ee7b7;
+    border-color: rgba(5 150 105 / 0.35);
+    background: rgba(209 250 229 / 0.85);
+    color: rgb(6 95 70);
   }
 
   .aq-alert-warning {
     @apply rounded-xl border p-3 text-sm;
-    border-color: rgba(245, 158, 11, 0.5);
-    background: rgba(245, 158, 11, 0.12);
-    color: #fcd34d;
+    border-color: rgba(245 158 11 / 0.45);
+    background: rgba(254 243 199 / 0.9);
+    color: rgb(146 64 14);
   }
 
   .aq-table-header {
     @apply grid gap-2 border-b px-4 py-3 text-xs font-semibold;
-    border-color: rgba(120, 160, 255, 0.1);
-    background: rgba(13, 27, 52, 0.5);
-    color: rgba(230, 238, 255, 0.72);
+    border-color: rgb(var(--aq-border));
+    background: rgb(248 250 252);
+    color: rgb(var(--aq-text-secondary));
   }
 
   .aq-table-row {
     @apply grid gap-2 border-b px-4 py-3 text-sm transition;
-    border-color: rgba(120, 160, 255, 0.06);
-    color: rgba(230, 238, 255, 0.9);
+    border-color: rgb(var(--aq-border));
+    color: rgb(var(--aq-text));
   }
 
   .aq-table-row:hover {
-    background: rgba(59, 130, 246, 0.06);
+    background: rgba(37, 99, 235, 0.04);
   }
 
-  /* Dashboard top bar (shared) */
   .aq-topbar {
     @apply sticky top-0 z-30 border-b backdrop-blur-md;
-    background: rgba(13, 27, 52, 0.92);
-    border-color: rgba(120, 160, 255, 0.1);
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgb(var(--aq-card-border));
+    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
   }
 
-  /* Main content area */
   .aq-main {
     @apply relative z-10 min-h-screen;
     background: transparent;
+    color: rgb(var(--aq-text));
   }
 
-  /* Stat / KPI card (premium) */
   .aq-stat-card {
     @apply rounded-[18px] border p-5 transition;
-    background: rgba(17, 30, 56, 0.88);
-    border-color: rgba(120, 160, 255, 0.12);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+    background: rgb(var(--aq-bg-elevated));
+    border-color: rgb(var(--aq-card-border));
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
   }
 
   .aq-stat-card:hover {
-    border-color: rgba(120, 160, 255, 0.2);
+    border-color: rgb(203 213 225);
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
   }
 
-  /* Status badges */
   .aq-badge-success {
     @apply rounded-full px-2.5 py-1 text-xs font-semibold;
-    background: rgba(16, 185, 129, 0.2);
-    color: #6ee7b7;
+    background: rgba(16 185 129 / 0.12);
+    color: rgb(5 122 85);
   }
 
   .aq-badge-warning {
     @apply rounded-full px-2.5 py-1 text-xs font-semibold;
-    background: rgba(245, 158, 11, 0.2);
-    color: #fcd34d;
+    background: rgba(245 158 11 / 0.15);
+    color: rgb(180 83 9);
   }
 
   .aq-badge-danger {
     @apply rounded-full px-2.5 py-1 text-xs font-semibold;
-    background: rgba(239, 68, 68, 0.2);
-    color: #fca5a5;
+    background: rgba(239 68 68 / 0.12);
+    color: rgb(185 28 28);
   }
 
   .aq-badge-muted {
     @apply rounded-full px-2.5 py-1 text-xs font-semibold;
-    background: rgba(120, 160, 255, 0.1);
-    color: rgba(230, 238, 255, 0.6);
+    background: rgb(241 245 249);
+    color: rgb(var(--aq-muted));
   }
 }

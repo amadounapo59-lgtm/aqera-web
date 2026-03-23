@@ -5,6 +5,7 @@ import Stripe from 'stripe';
 // - STRIPE_SECRET_KEY
 // Optional:
 // - STRIPE_WEBHOOK_SECRET
+// - STRIPE_PRICE_ID (Price Stripe unique, ex. 49 CAD/mois)
 
 export function getStripe() {
   const key = process.env.STRIPE_SECRET_KEY;
@@ -15,45 +16,28 @@ export function getStripe() {
   });
 }
 
-export const BILLING_PLANS = {
-  BRAND: {
-    STARTER: { label: 'Brand Starter', amountCents: 7900 },
-    PRO: { label: 'Brand Pro', amountCents: 14900 },
-    ELITE: { label: 'Brand Elite', amountCents: 24900 },
-  },
-  AGENCY: {
-    STARTER: { label: 'Agency Starter', amountCents: 19900 },
-    PRO: { label: 'Agency Pro', amountCents: 24900 },
-    ELITE: { label: 'Agency Elite', amountCents: 49900 },
-  },
-} as const;
+/** Un seul plan : même prix pour toutes les organisations (marque ou agence). */
+export const SINGLE_PLAN = {
+  key: 'AQERA_SUBSCRIPTION' as const,
+  label: 'Abonnement AQERA',
+  amountCents: 4900,
+  currency: 'cad' as const,
+};
 
-// Prefer Price IDs if you create prices in Stripe Dashboard.
-// If absent, we will create a product+price on the fly (test/dev friendly).
+// Prefer Price ID from Stripe Dashboard (prod / test).
+// If absent, checkout uses price_data (dev-friendly).
 export const PRICE_ID_ENV = {
-  BRAND_STARTER: process.env.STRIPE_PRICE_BRAND_STARTER,
-  BRAND_PRO: process.env.STRIPE_PRICE_BRAND_PRO,
-  BRAND_ELITE: process.env.STRIPE_PRICE_BRAND_ELITE,
-  AGENCY_STARTER: process.env.STRIPE_PRICE_AGENCY_STARTER,
-  AGENCY_PRO: process.env.STRIPE_PRICE_AGENCY_PRO,
-  AGENCY_ELITE: process.env.STRIPE_PRICE_AGENCY_ELITE,
+  AQERA_SUBSCRIPTION: process.env.STRIPE_PRICE_ID,
 } as const;
 
 export type BillingPlanKey = keyof typeof PRICE_ID_ENV;
 
-export function getPlanFromKey(key: BillingPlanKey) {
-  switch (key) {
-    case 'BRAND_STARTER':
-      return BILLING_PLANS.BRAND.STARTER;
-    case 'BRAND_PRO':
-      return BILLING_PLANS.BRAND.PRO;
-    case 'BRAND_ELITE':
-      return BILLING_PLANS.BRAND.ELITE;
-    case 'AGENCY_STARTER':
-      return BILLING_PLANS.AGENCY.STARTER;
-    case 'AGENCY_PRO':
-      return BILLING_PLANS.AGENCY.PRO;
-    case 'AGENCY_ELITE':
-      return BILLING_PLANS.AGENCY.ELITE;
-  }
+export function getPlanFromKey(_key: BillingPlanKey) {
+  return SINGLE_PLAN;
+}
+
+export function trialDays(): number {
+  const raw = process.env.STRIPE_TRIAL_DAYS;
+  const n = raw ? parseInt(raw, 10) : 7;
+  return Number.isFinite(n) && n >= 0 ? n : 7;
 }

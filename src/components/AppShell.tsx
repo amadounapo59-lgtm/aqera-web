@@ -50,11 +50,11 @@ export default function AppShell({
             <img
               src="/aqera-logo.png"
               alt="AQERA"
-              className="h-9 w-9 rounded-xl border border-white/10 object-contain bg-white/5 shrink-0"
+              className="h-9 w-9 rounded-xl border border-slate-200 object-contain bg-slate-50 shrink-0"
             />
             <div>
-              <div className="text-xs font-semibold text-white/60">AQERA</div>
-              <div className="text-lg font-bold text-white">{title || 'Dashboard'}</div>
+              <div className="text-xs font-semibold text-slate-500">AQERA</div>
+              <div className="text-lg font-bold text-slate-900">{title || 'Dashboard'}</div>
             </div>
           </div>
 
@@ -70,14 +70,14 @@ export default function AppShell({
                 {(user.role || 'USER').toUpperCase()} · {user.email}
               </span>
             ) : null}
-            <button onClick={logout} className="aq-btn text-white/90 hover:text-white" type="button">
+            <button onClick={logout} className="aq-btn text-slate-800 hover:text-slate-900" type="button">
               Déconnexion
             </button>
           </div>
         </div>
 
         {(nav || []).length ? (
-          <div className="md:hidden aq-container pb-3 flex items-center gap-2 border-t border-white/10 pt-3 flex-wrap">
+          <div className="md:hidden aq-container pb-3 flex items-center gap-2 border-t border-slate-200 pt-3 flex-wrap">
             {(nav || []).map((item) => (
               <NavLink key={item.href} href={item.href} label={item.label} />
             ))}

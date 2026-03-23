@@ -76,12 +76,12 @@ export default function ApplyBrandPage() {
     <main className="aq-main min-h-screen p-6">
       <div className="mx-auto max-w-2xl">
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold text-white">Demande d'accès Marque</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Demande d'accès Marque</h1>
           <Link href="/" className="text-[rgb(var(--aq-accent))] font-semibold text-sm hover:underline">
             Retour à la connexion
           </Link>
         </div>
-        <p className="text-sm text-white/60 mt-2">
+        <p className="text-sm text-slate-500 mt-2">
           Recommandé : email + infos d’établissement. Après validation, l’admin active votre compte marque.
         </p>
 
@@ -100,7 +100,7 @@ export default function ApplyBrandPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field label="Téléphone" value={form.phone} onChange={set('phone')} />
             <div>
-              <label className="text-sm font-semibold text-white/80">
+              <label className="text-sm font-semibold text-slate-700">
                 Catégorie <span className="text-red-500">*</span>
               </label>
               <select
@@ -137,7 +137,7 @@ export default function ApplyBrandPage() {
           <TextArea label="Description" value={form.description} onChange={set('description')} placeholder="Ex: resto africain haut de gamme…" />
 
           <div>
-            <label className="text-sm font-semibold text-white/80">Budget initial souhaité (CAD $)</label>
+            <label className="text-sm font-semibold text-slate-700">Budget initial souhaité (CAD $)</label>
             <input
               className="mt-1.5 aq-input"
               type="number"
@@ -147,7 +147,7 @@ export default function ApplyBrandPage() {
               value={form.initialBudgetCents === '' ? '' : form.initialBudgetCents}
               onChange={(e) => setForm((p) => ({ ...p, initialBudgetCents: e.target.value === '' ? '' : e.target.value }))}
             />
-            <p className="text-xs text-white/50 mt-1">Optionnel. Montant en dollars (ex: 50 = 50 $).</p>
+            <p className="text-xs text-slate-400 mt-1">Optionnel. Montant en dollars (ex: 50 = 50 $).</p>
           </div>
 
           <button
@@ -158,7 +158,7 @@ export default function ApplyBrandPage() {
             {loading ? 'Envoi…' : 'Envoyer la demande'}
           </button>
 
-          <div className="text-xs text-white/50">
+          <div className="text-xs text-slate-400">
             API: <span className="font-mono">{process.env.NEXT_PUBLIC_API_BASE_URL || 'http://192.168.1.187:3000'}</span>
           </div>
         </form>
@@ -176,7 +176,7 @@ function Field(props: {
 }) {
   return (
     <div>
-      <label className="text-sm font-semibold text-white/80">
+      <label className="text-sm font-semibold text-slate-700">
         {props.label} {props.required ? <span className="text-red-500">*</span> : null}
       </label>
       <input
@@ -198,7 +198,7 @@ function TextArea(props: {
 }) {
   return (
     <div>
-      <label className="text-sm font-semibold text-white/80">{props.label}</label>
+      <label className="text-sm font-semibold text-slate-700">{props.label}</label>
       <textarea
         className="mt-1.5 aq-input min-h-[110px] resize-y"
         value={props.value}
